@@ -1,0 +1,39 @@
+{
+ "charge": {
+  "measured": 173.46,
+  "nominal": 147.72,
+  "ens_min": 123.76,
+  "ens_max": 181.44,
+  "in_band": true,
+  "nominal_rel_err": -0.1484,
+  "nominal_within_tol": false
+ },
+ "hold": {
+  "measured": 151.09,
+  "nominal": 138.66,
+  "ens_min": 118.56,
+  "ens_max": 163.88,
+  "in_band": true,
+  "nominal_rel_err": -0.0823,
+  "nominal_within_tol": false
+ },
+ "discharge": {
+  "measured": 189.98,
+  "nominal": 195.01,
+  "ens_min": 178.84,
+  "ens_max": 208.37,
+  "in_band": true,
+  "nominal_rel_err": 0.0265,
+  "nominal_within_tol": true
+ },
+ "E_air_kWh_nominal": 0.552,
+ "E_air_kWh_band": [
+  0.499,
+  0.624
+ ],
+ "paper_E_air_kWh_surface_flow_CFD": 0.27,
+ "closure": 4.261830570902793e-13,
+ "GATE1_A_all_in_band": true,
+ "GATE1_B_nominal_within_tol": false,
+ "GATE1_PASS": false
+}
