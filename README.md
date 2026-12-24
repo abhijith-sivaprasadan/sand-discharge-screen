@@ -10,7 +10,8 @@ A sand store holds plenty of heat, but it has to reach the pipe by conducting th
 1. **The sand is the limit, by about 8 times.** The published study gives 45.6 kg/h of steam with the pipe wall held at 500 C. Starting from sand at 500 C, the same pipe averages 5.6 kg/h over the first 32 minutes, and 1.7 kg/h after 8 hours. This uses the study's own sand conductivity, 0.15 W/mK; at 0.30 the gap is still about 5.5 times.
 2. **At the published air flow, the heat soon becomes too cool for steam.** Outlet air drops below 110 C after about 3 minutes. A real circuit needs less flow and warm return air.
 3. **Temperature is the strongest lever, then conductivity and fins.** From 312 to 1000 C, the pipe needed per kilowatt falls about 7 times. Fins cut it by about 30 % and raise the share of heat delivered from 58 to 82 %.
-4. **The model failed against a measured store.** With conductivity borrowed from another silica sand it predicted a 6.8 h discharge; the measurement was 17.6 h. So the first thing to do on a real store is measure its own sand and heat losses.
+4. **An air loop at atmospheric pressure looks workable.** For 45.6 kg/h of 5 bar steam over 8 hours, the model needs about 99 m of finned pipe, against 90 m with a 10 bar loop. The fan averages 0.7 kW, but needs four times that at the end.
+5. **The model failed against a measured store.** With conductivity borrowed from another silica sand it predicted a 6.8 h discharge; the measurement was 17.6 h. So the first thing to do on a real store is measure its own sand and heat losses.
 
 The one-page version, with what I would test first: [docs/DESIGN_NOTE.md](docs/DESIGN_NOTE.md).
 
@@ -22,6 +23,7 @@ Each gate's question, inputs and pass limits were committed before its code was 
 | [8](docs/GATE8_RESULT.md) | Published CFD of the Solstice prototype (Lund University, 2026) | **Failed overall.** Coupled sand and fluid model passes: outlet temperature rise within 15 %. Oil heat transfer and pressure drop do not match |
 | [9](docs/GATE9_RESULT.md) | Measured sand store with plain and finned pipe, 15-70 C (Energies 2024, 17, 5402) | **Failed.** Discharge time, charge time and fin ranking all missed |
 | [10](docs/GATE10_RESULT.md) | Closed form and independent finite elements | Passed. Compares design options; does not predict a unit |
+| [11](docs/GATE11_RESULT.md) | Closed forms, Gate 8 and Gate 10 models, design limits | Passed. Air loop, steam generator, fan, pipe wall and pressure-rule screening for one worked case |
 | [4](docs/GATE4_RESULT.md), [6](docs/GATE6_RESULT.md), [7](docs/GATE7_RESULT.md) | Analytic series, finite elements, MATLAB, OpenModelica | Passed. The basic conduction solver agrees with four other methods within 0.1 % |
 | [5](docs/GATE5_RESULT.md) | Analytic limits, steam tables | Passed: pressure drop, heat exchanger, steam duty, standby loss |
 | 1, [2](docs/GATE2_RESULT.md), [3a](docs/GATE3A_RESULT.md), [3b](docs/GATE3B_RESULT.md) | Packed beds with gas blown through (Sandia/Planet A, DLR/RWTH) | **Failed.** Kept as a record; a different concept from a buried pipe |
@@ -29,7 +31,7 @@ Each gate's question, inputs and pass limits were committed before its code was 
 - Gate 8 compares one simulation with another. No data from the prototype itself were available.
 - Nothing here has been checked against measurements above 70 C for a buried pipe.
 - Public information only. The prototype may have changed since the study, and nothing is claimed about Solstice's current design.
-- A generic circuit sketch with pressure-equipment thresholds is in [docs/PID_PED_SCREENING.md](docs/PID_PED_SCREENING.md). It is screening, not compliance.
+- A generic [flow sheet](docs/flowsheet.png) and pressure-equipment screening are in [docs/PID_PED_SCREENING.md](docs/PID_PED_SCREENING.md). It is screening, not compliance.
 
 ## Run it
 Needs Python 3.10 and gcc.
@@ -38,14 +40,17 @@ pip install -r requirements.txt
 python run_gate8.py
 python run_gate9.py
 python run_gate10.py
+python run_gate11.py
 python make_figure.py
+python make_flowsheet.py
 python -m pytest tests -n 4
 ```
-Each script takes seconds. Recorded gate failures show as `xfailed`; if one ever starts passing, the suite goes red. The Gate 2 test that reads the DLR data skips unless `SDS_DLR_DIR` points to the dataset (Mendeley 10.17632/3pp86gdvh4.2, not redistributed).
+Each script takes under a minute. Recorded gate failures show as `xfailed`; if one ever starts passing, the suite goes red. The Gate 2 test that reads the DLR data skips unless `SDS_DLR_DIR` points to the dataset (Mendeley 10.17632/3pp86gdvh4.2, not redistributed).
 
 ## Main sources
 - T. Nagentra Ramachandran, *Numerical Study of Charging and Discharging in a Sand Battery*, MSc thesis, Lund University, 2026, ISRN LUTMDN/TMHP-26/5689-SE. This work extends that study.
 - *Experimental Study of a Silica Sand Sensible Heat Storage System Enhanced by Fins*, Energies 2024, 17, 5402.
+- Directive 2014/68/EU, Annex II (pressure equipment); Outokumpu Therma range datasheet, 2015 (creep strength of 253 MA steel).
 - Maskalunas et al. 2022, OSTI 1977653: silica sand conductivity, heat capacity, wall contact.
 - Baumann and Zunft, elib.dlr.de/96432: quartz sand properties to 800 C.
 - Campanale and Moro, Sci. Rep. 2025, 15, 8352: conductivity of 43 natural sands.

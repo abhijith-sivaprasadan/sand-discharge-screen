@@ -2,6 +2,12 @@
 
 Status: **a teaching-level sketch of a generic sand-bed heat-discharge circuit.** It is not any company's design, not an engineering drawing and not a compliance assessment. All pressures, volumes and sizes below are placeholders chosen to show how the screening works.
 
+## 0. Worked case (Gate 11)
+
+![Flow sheet of the worked case: sand store, bypass, steam generator and fan](flowsheet.png)
+
+This circuit uses air inside buried pipes and real calculated values, and supersedes the placeholder packed-bed example below. Sizes, loop pressures and Annex II regions are in [GATE11_RESULT.md](GATE11_RESULT.md). `sdscreen.circuit.ped_table5` and `ped_table7` hold the regions, read from the charts in the Official Journal (L 189, 27.6.2014). They show where a size falls on the chart; they do not assign a category to a product.
+
 ## 1. Generic circuit (block level)
 
 Insulated sand bed (hot) -> gas circulation loop (blower) through the bed -> counterflow gas-to-water heat exchanger -> steam drum / steam outlet. Feedwater pump supplies the exchanger. Gas loop returns to the bed.

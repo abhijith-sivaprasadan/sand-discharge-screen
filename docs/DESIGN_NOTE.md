@@ -16,6 +16,14 @@ Steady steam for a shift. Example: 45.6 kg/h of 5 bar steam for 8 hours, which i
 
 Pipe is 20 mm. Sand at 0.30 W/mK for the first two rows, 0.55 for the third.
 
+## Getting the heat into steam
+A closed air loop carries the heat to a small steam generator, with the fan in the cool return leg ([flow sheet](flowsheet.png)).
+
+- **Start at atmospheric pressure.** With 3 m passes it needs about 99 m of finned pipe, against 90 m at 10 bar, and keeps the hot pipework out of the pressure rules.
+- **Size the fan for the end of the discharge.** It averages 0.7 kW but climbs to 3 kW over the last 90 minutes.
+- **Keep the steam generator small.** At 5 bar it stays in pressure category II only up to about 45 litres (screening, not an assessment).
+- **A 1000 C store and a pressurised loop do not mix.** At 1000 C, creep limits a 20 x 2 mm heat-resistant steel pipe to about 6 bar.
+
 ## Why these numbers are not a design
 The same type of model missed a measured store badly: 6.8 h predicted, 17.6 h measured. The sand properties were borrowed and the heat losses assumed. The fin effect is real in that experiment (62 to 79 % shorter discharge), but the model did not rank the fins correctly. Treat the table as a comparison, with pipe length uncertain by a factor of about two.
 
@@ -26,6 +34,6 @@ The same type of model missed a measured store badly: 6.8 h predicted, 17.6 h me
 4. **Pressure drop of one serpentine** at working flow. Standard correlations give 1.5 to 2.9 times the published CFD values, which matters for the fan but not for the heat limit.
 
 ## Not covered
-Cost, pipe stress and creep, corrosion, thermal expansion, control, and charging. Moving the sand could give roughly ten times more heat per square metre, at the price of moving parts.
+Cost, thermal stress, corrosion, expansion, heat losses, control dynamics, and charging. Moving the sand could give roughly ten times more heat per square metre, at the price of moving parts.
 
-Basis: [Gate 8](GATE8_RESULT.md), [Gate 9](GATE9_RESULT.md), [Gate 10](GATE10_RESULT.md).
+Basis: [Gate 8](GATE8_RESULT.md), [Gate 9](GATE9_RESULT.md), [Gate 10](GATE10_RESULT.md), [Gate 11](GATE11_RESULT.md).
