@@ -38,7 +38,7 @@ Three-layer pipe, 0.071 kg/s air entering at 300 K. Steam uses the thesis formul
 | 1 h | 1.4 kW, 319 K, 1.9 kg/h | 2.2 kW, 331 K, 3.1 kg/h |
 | 8 h | 0.7 kW, 310 K, 1.0 kg/h | 1.2 kW, 317 K, 1.7 kg/h |
 
-1. **The published 45.6 kg/h is a pipe-side capacity**, with the wall held at 773 K. With sand starting at 773 K the average over the first 32 minutes is 5.6 kg/h, about 8 times less, and it keeps falling.
+1. **The published 45.6 kg/h is a pipe-side capacity**, with the wall held at 773 K. With sand starting at 773 K the average over the first 32 minutes is 5.6 kg/h, about 8 times less, and it keeps falling. This uses the study's sand conductivity of 0.15 W/mK. At 0.30 W/mK the average rises by 49 % and the gap is about 5.5 times.
 2. **At that air flow it is not steam at all.** The outlet drops below 110 C (boiling point plus a 10 K pinch) after about 3 minutes from 773 K sand, and within 1 minute from 585 K. The heat is there but too cool. A real circuit needs less flow and warm return air, which is what Gate 10 assumes.
 3. The thesis identified slow conduction in sand as the bottleneck. This puts a number on it.
 

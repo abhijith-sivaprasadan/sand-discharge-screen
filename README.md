@@ -7,7 +7,7 @@ A sand store holds plenty of heat, but it has to reach the pipe by conducting th
 ![Steam rate from the sand against the published pipe capacity, and pipe needed against heat delivered](docs/headline.png)
 
 ## Findings
-1. **The sand is the limit, by about 8 times.** The published study gives 45.6 kg/h of steam with the pipe wall held at 500 C. Starting from sand at 500 C, the same pipe averages 5.6 kg/h over the first 32 minutes, and 1.7 kg/h after 8 hours.
+1. **The sand is the limit, by about 8 times.** The published study gives 45.6 kg/h of steam with the pipe wall held at 500 C. Starting from sand at 500 C, the same pipe averages 5.6 kg/h over the first 32 minutes, and 1.7 kg/h after 8 hours. This uses the study's own sand conductivity, 0.15 W/mK; at 0.30 the gap is still about 5.5 times.
 2. **At the published air flow, the heat soon becomes too cool for steam.** Outlet air drops below 110 C after about 3 minutes. A real circuit needs less flow and warm return air.
 3. **Temperature is the strongest lever, then conductivity and fins.** From 312 to 1000 C, the pipe needed per kilowatt falls about 7 times. Fins cut it by about 30 % and raise the share of heat delivered from 58 to 82 %.
 4. **The model failed against a measured store.** With conductivity borrowed from another silica sand it predicted a 6.8 h discharge; the measurement was 17.6 h. So the first thing to do on a real store is measure its own sand and heat losses.
