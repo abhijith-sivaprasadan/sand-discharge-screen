@@ -1,0 +1,15 @@
+P1a slope low 1.0012 high 1.9992
+..P2a worst LMTD-vs-eps-NTU 4.89e-10, worst balance 1.08e-14
+.P2b balanced eps 0.75000000 vs near-balanced 0.75000047
+.P3 Tsat 373.1243 K, hfg 2256.472 kJ/kg
+.P4c cool-down at 3 tau: analytic 314.9361 K numeric 314.9395 K tau 59501.4 h
+.
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_process.py::test_P1a_slopes
+PASSED tests/test_process.py::test_P1b_friction_factor_form
+PASSED tests/test_process.py::test_P2a_eps_ntu_vs_lmtd
+PASSED tests/test_process.py::test_P2b_balanced_limit
+PASSED tests/test_process.py::test_P3_steam
+PASSED tests/test_process.py::test_P4_standby
+6 passed in 2.65s
