@@ -21,6 +21,7 @@ Pre-registered gates: each gate's specification was committed before its code or
 | 4 | Radial unit cell | Verification V1-V4 passed; discharge time scales as 1/k (docs/GATE4_RESULT.md) |
 | 5 | Process circuit and standby loss | All criteria passed (docs/GATE5_RESULT.md) |
 | 6 | Unit-cell cross-check | Python finite volume, analytic series and finite elements agree within 0.04 % on t50. MATLAB, OpenModelica and ANSYS files are in `crosscheck/` and have NOT been run (docs/GATE6_RESULT.md) |
+| 7 | Temperature-dependent properties and quartz transition, radial enthalpy model | All criteria passed; material assumptions move t50 up to 2.2x, quartz term about 1 %; inputs partly assumed (docs/GATE7_RESULT.md) |
 | - | P&ID and PED screening | Generic sketch, Article 4 thresholds only; screening, not compliance (docs/PID_PED_SCREENING.md) |
 
 ## Claim boundaries

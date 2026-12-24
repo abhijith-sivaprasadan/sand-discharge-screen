@@ -1,0 +1,24 @@
+G7A t50 NL 9356.82 s vs radial 9356.82 s (0.0000 %), max curve diff 6.41e-14
+.G7B closure -3.429e-16 (relative), newton max 10
+.G7C t50 N200 10717.2 s, N400 10717.0 s (-0.002 %), dt/2 10715.7 s (-0.014 %)
+.G7D latent step 16970200.0 J/m3 vs rho_b*10.7 J/g 16970200.0 J/m3 (0.0000 %)
+..matrix c030|c1062|nolatent: t50 4.863 h
+matrix c030|c1062|latent: t50 4.910 h
+matrix c030|lin|nolatent: t50 4.935 h
+matrix c030|lin|latent: t50 4.990 h
+matrix c065|c1062|nolatent: t50 2.245 h
+matrix c065|c1062|latent: t50 2.267 h
+matrix c065|lin|nolatent: t50 2.278 h
+matrix c065|lin|latent: t50 2.303 h
+matrix lin|c1062|nolatent: t50 2.917 h
+matrix lin|c1062|latent: t50 2.935 h
+matrix lin|lin|nolatent: t50 2.953 h
+matrix lin|lin|latent: t50 2.977 h
+matrix range 2.245-4.990 h, ratio 2.222
+latent effect on t50 [%]: {'c030|c1062': 0.958, 'c030|lin': 1.109, 'c065|c1062': 0.956, 'c065|lin': 1.107, 'lin|c1062': 0.64, 'lin|lin': 0.819}
+spacing R 60 mm: t50 0.575 h, power over first half 1312.0 W per m of tube, stored per m 1.509 kWh
+spacing R 80 mm: t50 1.502 h, power over first half 941.9 W per m of tube, stored per m 2.829 kWh
+spacing R 100 mm: t50 2.977 h, power over first half 760.2 W per m of tube, stored per m 4.526 kWh
+spacing R 130 mm: t50 6.352 h, power over first half 612.4 W per m of tube, stored per m 7.779 kWh
+.
+6 passed in 11.79s
