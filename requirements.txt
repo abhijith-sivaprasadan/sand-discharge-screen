@@ -1,0 +1,9 @@
+# Versions used for the recorded results (Python 3.10). gcc is also needed for the packed-bed core.
+numpy==2.0.2
+scipy==1.15.3
+pandas==2.3.3
+scikit-fem==12.0.2
+CoolProp==8.0.0
+matplotlib==3.9.2
+pytest==8.3.5
+pytest-xdist

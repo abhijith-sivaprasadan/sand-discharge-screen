@@ -63,3 +63,23 @@ def test_gate6():
         if "B" in o:
             assert abs(o["t50_B"] / tA - 1) <= 0.005                              # X3
             assert np.max(np.abs(np.array(o["C"][1:]) - np.array(o["B"][1:]))) <= 0.01
+
+
+def test_gate6_external_tools():
+    """X1 and X2 for MATLAB pdepe and OpenModelica, from the exported curves in crosscheck/."""
+    d = np.genfromtxt(Path(__file__).resolve().parents[1] / "crosscheck" / "external_curves.csv",
+                      delimiter=",", names=True, dtype=None, encoding="utf8")
+    seen = set()
+    for _, k, Rc in CASES:
+        A = radial.simulate(k, Rc=Rc, N=400, stop_fraction=0.7)
+        fA = A["E"] / A["Etot"]
+        tA = t50_of(A["t"], fA)
+        tg = np.linspace(0.05, 1.0, 20) * tA
+        for tool in np.unique(d["tool"]):
+            x = d[(d["tool"] == tool) & np.isclose(d["Rc"], Rc)]
+            tX = t50_of(x["t_s"], x["fraction"])
+            diff = np.max(np.abs(np.interp(tg, x["t_s"], x["fraction"]) - np.interp(tg, A["t"], fA)))
+            print(f"{tool} Rc={Rc}: t50 {tX/3600:.4f} h ({100*(tX/tA-1):+.3f} %), max curve difference {diff:.5f}")
+            assert abs(tX / tA - 1) <= 0.01 and diff <= 0.01
+            seen.add((str(tool), Rc))
+    assert len(seen) == 4

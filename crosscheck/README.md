@@ -1,4 +1,6 @@
-# Gate 6 tools run outside the sandbox (NOT run by the author of this repo)
+# Gate 6 external tools
+
+Status: MATLAB and OpenModelica were run on 24 Dec 2026 and agree within 0.1 % (docs/GATE6_RESULT.md); their curves are in `external_curves.csv`. ANSYS has NOT been run.
 
 Inputs and tolerances: see gates/GATE6_SPEC.md. Report the numbers as they come out. No tool is tuned to match another.
 

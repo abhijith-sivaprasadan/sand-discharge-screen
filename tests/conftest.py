@@ -1,0 +1,26 @@
+"""Shared test set-up: import path, compiled core, and the register of recorded gate failures."""
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+# Pre-registered criteria that FAILED and are kept as failures. strict=True: if one ever starts to
+# pass, the suite goes red, so a recorded result cannot change unnoticed. Do not add an entry to
+# hide a new failure; a new failure belongs in its gate's result file first.
+RECORDED_FAILURES = {
+    "test_D_anzelius_schumann[200-5.0-1.0]": "Gate 2 D: first-order error above 2 %",
+    "test_D_anzelius_schumann[200-5.0-3.0]": "Gate 2 D: first-order error above 2 %",
+    "test_D_anzelius_schumann[400-2.5-3.0]": "Gate 2 D: first-order error above 2 %",
+    "test_D2_second_order[0.3333333333333333]": "Gate 3a D2b/D2c: unstable at N=400, NTU/3",
+    "test_D3_implicit_second_order[0.3333333333333333]": "Gate 3b D3c: order ratio below 2.0",
+    "test_D3_implicit_second_order[1.0]": "Gate 3b D3c: order ratio below 2.0",
+    "test_S_stability_sweep_order3[100-10.0-10.0]": "Gate 3b S: 8.6 % overshoot",
+}
+
+
+def pytest_collection_modifyitems(items):
+    for item in items:
+        if item.name in RECORDED_FAILURES:
+            item.add_marker(pytest.mark.xfail(reason=RECORDED_FAILURES[item.name], strict=True))

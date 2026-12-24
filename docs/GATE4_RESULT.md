@@ -35,3 +35,9 @@ Searched again for sources of 1.40 W/mK and 6.8e-4 m2K/W: none found. Candidates
 
 ## Correction after external review (24 Dec)
 The closure value returned by `radial.simulate` ignored heat leaving through the outer face when `outer="dirichlet"`. It is now included (`E_outer`), with a new test V3b (closure 6.6e-6 J/m on 1.36e7 J/m, outer flux -6.98e6 J/m). The adiabatic V3 result and every reported Gate 4 and Gate 6 number are unchanged, because those runs use the adiabatic boundary. The install line in the README now includes pandas.
+
+## Provenance update (24 Dec 2026, sources now read)
+No Gate 4 number changes; only the status of three inputs does.
+- **6.8e-4 m2K/W is sourced.** Maskalunas et al. 2022 (OSTI 1977653) report it as the average over their measurements, with "substantial scatter". It was measured for sand *moving* past a heated plate, so for a static bed it is an indication, not a property.
+- **k = 0.270 exp(0.00104 T[C]) W/mK is sourced**, same paper: 99.6 % silica sand, 75-425 um, bulk density 1625 kg/m3, measured in a static rig with 5 % uncertainty; specific heat 694.8 + 1.484 T J/kgK, fitted below 200 C.
+- **1.40 W/mK should not be read as a bed conductivity.** Ma et al. (OSTI 1902648) list 1.402 W/mK as a bulk value but use the same number as the single-particle input of their particle model, so it is most likely a grain value (our inference). The high case in the table above is therefore not a realistic sand bed.

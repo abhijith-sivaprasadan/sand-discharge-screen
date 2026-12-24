@@ -7,6 +7,7 @@ assembles the full matrix and solves it with numpy.linalg (used only for tests).
 from __future__ import annotations
 
 import ctypes
+import os
 import subprocess
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -27,8 +28,16 @@ def _load():
     if _lib is None:
         src = _HERE / "bed1d.c"
         if (not _SO.exists()) or _SO.stat().st_mtime < src.stat().st_mtime:
+            # Build under a private name, then rename: parallel test workers may all get here at once.
+            tmp = _HERE / f"_bed1d.{os.getpid()}.so"
             subprocess.check_call(["gcc", "-O3", "-march=native", "-shared", "-fPIC",
-                                   "-o", str(_SO), str(src), "-lm"])
+                                   "-o", str(tmp), str(src), "-lm"])
+            try:
+                os.replace(tmp, _SO)
+            except PermissionError:      # Windows: another worker has already installed and loaded it
+                tmp.unlink()
+                if _SO.stat().st_mtime < src.stat().st_mtime:
+                    raise
         _lib = ctypes.CDLL(str(_SO))
         dp = ctypes.POINTER(ctypes.c_double)
         ip = ctypes.POINTER(ctypes.c_int)

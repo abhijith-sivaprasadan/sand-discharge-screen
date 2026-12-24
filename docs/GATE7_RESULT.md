@@ -39,3 +39,8 @@ Closer spacing gives much higher power per metre of tube and less stored energy 
 
 ## Claim boundaries
 May say: for a generic radial unit cell with sourced-endpoint, linearly interpolated properties, material assumptions change the discharge time by up to about 2.2x, the quartz transition by about 1 %, and the nonlinear solver recovers the constant-property result exactly and closes its enthalpy balance. May not say: anything about a specific sand; that the k endpoints are verified (Tetteh et al. was seen at abstract level only, for coated sand); that DLR cp values were read in the original paper (read through a fetch tool's account); that the quartz term is not double counted in the 1187 J/kgK endpoint; anything about a vendor design. Contact resistance and radiation are not in this gate.
+
+## Provenance update (24 Dec 2026, DLR paper now read in full)
+Baumann and Zunft, elib.dlr.de/96432. No Gate 7 number changes.
+- Confirmed in the text: porosity 0.44, grain 0.80 mm, cp about 850 J/kgK at room temperature, 1187 J/kgK at 600 C, mean 1062 J/kgK over 45-600 C. The quartz peak sits at 573 C and cp falls back to a stable value above it, so the 600 C endpoint does not contain the peak; the mean does.
+- The paper also gives hot-wire conductivity for the same quartz sand up to 800 C (its Fig. 4, no table). Read from a machine reconstruction of the figure, so treat as about +/-0.05 W/mK: 0.29 at 200 C, 0.48 at 600 C, 0.63 at 800 C. Gate 7's assumed line gives 0.42 at 200 C and 0.58 at 600 C, so it is optimistic by roughly 0.1 W/mK.

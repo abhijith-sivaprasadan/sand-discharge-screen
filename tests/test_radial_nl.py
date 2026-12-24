@@ -76,5 +76,9 @@ def test_G7_report_matrix_and_spacing():
         r = NL.simulate(FULL, N=200, R=Rm)
         sp[Rm] = (r["t_stop"] / 3600, 0.5 * r["Etot"] / r["t_stop"])
         print(f"spacing R {Rm*1000:.0f} mm: t50 {sp[Rm][0]:.3f} h, power over first half {sp[Rm][1]:.1f} W per m of tube, stored per m {r['Etot']/3.6e6:.3f} kWh")
-    Path("results").mkdir(exist_ok=True)
-    json.dump({"matrix_t50_h": out, "latent_effect_pct": d, "spacing": {str(k): v for k, v in sp.items()}}, open("results/gate7_matrix.json", "w"), indent=1)
+    # The recorded result is checked, not rewritten, so running the tests leaves the repository unchanged.
+    ref = json.loads((Path(__file__).resolve().parents[1] / "results" / "gate7_matrix.json").read_text())
+    for key, v in out.items():
+        assert abs(v / ref["matrix_t50_h"][key] - 1) <= 1e-6, key
+    for Rm, (t50, power) in sp.items():
+        assert np.allclose((t50, power), ref["spacing"][str(Rm)], rtol=1e-6)
