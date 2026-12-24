@@ -19,7 +19,7 @@ air = [dict(layers=n, p_bar=p, h=h, Q=Q, Tout=T, dp=dp, mdot=m, steam_kg_h=s) fo
     (2, 1, 55.7, 1665, 769.5, 245, .0035, 2.3), (2, 20, 530.4, 30341, 726.6, 6661, .07, 42.1),
     (3, 1, 56.04, 1677, 772.8, 369, .00352, 2.33), (3, 20, 545, 32834, 759.2, 10253, .071, 45.6))]
 out = dict(
-    source="Nagentra, MSc thesis, Lund University, June 2026 (CFD, Ansys Fluent 2022)",
+    source="T. Nagentra Ramachandran, Numerical Study of Charging and Discharging in a Sand Battery, MSc thesis, Lund University, June 2026, ISRN LUTMDN/TMHP-26/5689-SE (CFD, Ansys Fluent 2022)",
     oil_props=dict(rho=1032, cp=1662, mu=0.00176, k=0.1323), oil_Tin=333.15, oil_Twall=585.0,
     air_props=dict(rho_1bar=1.184, cp=1007, mu=1.849e-5, k=0.02551), air_Tin=300.0, air_Twall=773.15, air_u=9.7,
     sand=dict(rho=1700, cp=1300, k=0.15, mass=208.46, T0=585.0), oil_fixed_wall=oil, air_fixed_wall=air,

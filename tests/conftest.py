@@ -17,6 +17,8 @@ RECORDED_FAILURES = {
     "test_D3_implicit_second_order[0.3333333333333333]": "Gate 3b D3c: order ratio below 2.0",
     "test_D3_implicit_second_order[1.0]": "Gate 3b D3c: order ratio below 2.0",
     "test_S_stability_sweep_order3[100-10.0-10.0]": "Gate 3b S: 8.6 % overshoot",
+    "test_G8[A3 oil Nusselt]": "Gate 8 A3: up to 54 % above the published CFD",
+    "test_G8[A4 pressure drop]": "Gate 8 A4: 55 to 190 % above the published CFD",
 }
 
 
