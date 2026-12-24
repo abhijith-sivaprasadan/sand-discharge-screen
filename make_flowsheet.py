@@ -48,10 +48,10 @@ ax.text(90, 58.2, "Steam, 5 bar, 152 °C", ha="left")
 ax.text(90, 53.6, "45.6 kg/h", ha="left")
 ax.text(90, 31.2, "Feedwater 90 °C", ha="left")
 for x, y, t in ((31.5, 46, "TT\n101"), (52, 46, "TT\n102"), (62, 23, "TT\n103"), (27, 16, "FT\n101"), (49, 24, "PDT\n101"), (97, 26, "FT\n301"),
-                (71, 54, "PSV\n201"), (84, 53, "PT\n201"), (92, 42, "LT\n201")):
+                (71, 54, "PSV\n201"), (84, 53, "PT\n201"), (92, 42, "LT\n201"), (104.5, 50, "FT\n201")):
     tag(x, y, t)
 ax.plot([49, 49], [20, 21.5], color=MUTED, lw=1); ax.plot([97, 97], [28.5, 30], color=MUTED, lw=1)
-ax.plot([73.5, 78], [54, 54], color=MUTED, lw=1); ax.plot([78, 81.5], [53, 53], color=MUTED, lw=1); ax.plot([88, 89.5], [42, 42], color=MUTED, lw=1)
+ax.plot([73.5, 78], [54, 54], color=MUTED, lw=1); ax.plot([78, 81.5], [53, 53], color=MUTED, lw=1); ax.plot([104.5, 104.5, 102], [52.5, 57, 57], color=MUTED, lw=1); ax.plot([88, 89.5], [42, 42], color=MUTED, lw=1)
 rows = [("", "Start", "After 8 h"), ("Air leaving the sand", f"{a['T_store_out']:.0f} °C", f"{b['T_store_out']:.0f} °C"),
         ("Air to steam generator", "350 °C", f"{b['T_store_out']:.0f} °C"), ("Air at the fan", f"{a['T_return']:.0f} °C", f"{b['T_return']:.0f} °C"),
         ("Air flow through the sand", f"{a['m_store']:.3f} kg/s", f"{b['m_store']:.3f} kg/s"), ("Fan electricity", f"{a['fan_W'] / 1e3:.2f} kW", f"{b['fan_W'] / 1e3:.1f} kW")]

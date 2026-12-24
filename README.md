@@ -11,7 +11,8 @@ A sand store holds plenty of heat, but it has to reach the pipe by conducting th
 2. **At the published air flow, the heat soon becomes too cool for steam.** Outlet air drops below 110 C after about 3 minutes. A real circuit needs less flow and warm return air.
 3. **Temperature is the strongest lever, then conductivity and fins.** From 312 to 1000 C, the pipe needed per kilowatt falls about 7 times. Fins cut it by about 30 % and raise the share of heat delivered from 58 to 82 %.
 4. **An air loop at atmospheric pressure looks workable.** For 45.6 kg/h of 5 bar steam over 8 hours, the model needs about 99 m of finned pipe, against 90 m with a 10 bar loop. The fan averages 0.7 kW, but needs four times that at the end.
-5. **The model failed against a measured store.** With conductivity borrowed from another silica sand it predicted a 6.8 h discharge; the measurement was 17.6 h. So the first thing to do on a real store is measure its own sand and heat losses.
+5. **Fan and bypass control can hold the steam pressure, until the fan runs out.** In simulation, demand swings between 60 and 130 % stay within 0.1 bar of the 5 bar setpoint for 7 hours. Then a 130 % peak meets a cooling store and pressure is lost. About 5 % more pipe removes that.
+6. **The model failed against a measured store.** With conductivity borrowed from another silica sand it predicted a 6.8 h discharge; the measurement was 17.6 h. So the first thing to do on a real store is measure its own sand and heat losses.
 
 The one-page version, with what I would test first: [docs/DESIGN_NOTE.md](docs/DESIGN_NOTE.md).
 
@@ -24,6 +25,7 @@ Each gate's question, inputs and pass limits were committed before its code was 
 | [9](docs/GATE9_RESULT.md) | Measured sand store with plain and finned pipe, 15-70 C (Energies 2024, 17, 5402) | **Failed.** Discharge time, charge time and fin ranking all missed |
 | [10](docs/GATE10_RESULT.md) | Closed form and independent finite elements | Passed. Compares design options; does not predict a unit |
 | [11](docs/GATE11_RESULT.md) | Closed forms, Gate 8 and Gate 10 models, design limits | Passed. Air loop, steam generator, fan, pipe wall and pressure-rule screening for one worked case |
+| [12](docs/GATE12_RESULT.md) | CoolProp, Gate 11, pressure limits | **Failed on one of nine:** constant demand lasts 5.8 % longer than Gate 11 (limit 5 %). Pressure, temperature, level and trip criteria pass |
 | [4](docs/GATE4_RESULT.md), [6](docs/GATE6_RESULT.md), [7](docs/GATE7_RESULT.md) | Analytic series, finite elements, MATLAB, OpenModelica | Passed. The basic conduction solver agrees with four other methods within 0.1 % |
 | [5](docs/GATE5_RESULT.md) | Analytic limits, steam tables | Passed: pressure drop, heat exchanger, steam duty, standby loss |
 | 1, [2](docs/GATE2_RESULT.md), [3a](docs/GATE3A_RESULT.md), [3b](docs/GATE3B_RESULT.md) | Packed beds with gas blown through (Sandia/Planet A, DLR/RWTH) | **Failed.** Kept as a record; a different concept from a buried pipe |
@@ -41,6 +43,7 @@ python run_gate8.py
 python run_gate9.py
 python run_gate10.py
 python run_gate11.py
+python run_gate12.py
 python make_figure.py
 python make_flowsheet.py
 python -m pytest tests -n 4
@@ -58,4 +61,4 @@ Each script takes under a minute. Recorded gate failures show as `xfailed`; if o
 ## Authorship
 I set the research questions, verification gates and claim boundaries and carried out the analysis; AI tools assisted with parts of the coding and with checking the implementation.
 
-Control work (simulation only) is in the separate HeatPumpTestBench-SL repository. MIT licence.
+More control work (also simulation only) is in the separate HeatPumpTestBench-SL repository. MIT licence.

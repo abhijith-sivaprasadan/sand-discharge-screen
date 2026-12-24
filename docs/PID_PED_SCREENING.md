@@ -8,6 +8,8 @@ Status: **a teaching-level sketch of a generic sand-bed heat-discharge circuit.*
 
 This circuit uses air inside buried pipes and real calculated values, and supersedes the placeholder packed-bed example below. Sizes, loop pressures and Annex II regions are in [GATE11_RESULT.md](GATE11_RESULT.md). `sdscreen.circuit.ped_table5` and `ped_table7` hold the regions, read from the charts in the Official Journal (L 189, 27.6.2014). They show where a size falls on the chart; they do not assign a category to a product.
 
+Control of this circuit, simulated in [GATE12_RESULT.md](GATE12_RESULT.md): PT-201 (with steam flow) sets the fan, TT-102 sets the bypass, LT-201 sets the feed pump, and the fan stops at 5.25 bar. FT-201, the steam flow meter, is needed for the feedforward.
+
 ## 1. Generic circuit (block level)
 
 Insulated sand bed (hot) -> gas circulation loop (blower) through the bed -> counterflow gas-to-water heat exchanger -> steam drum / steam outlet. Feedwater pump supplies the exchanger. Gas loop returns to the bed.
@@ -24,7 +26,7 @@ Insulated sand bed (hot) -> gas circulation loop (blower) through the bed -> cou
 | LT-401 | Drum level | Dry-out protection |
 | TT-301 | Gas return temperature | Standby and cool-down checks |
 
-Control loops that would sit on this (blower speed on gas flow, feedwater valve on drum level, steam pressure control) are the kind of feedforward-plus-PI structure already demonstrated, in simulation only, in HeatPumpTestBench-SL. This repo does not add PLC code.
+Control loops that would sit on this (blower speed on gas flow, feedwater valve on drum level, steam pressure control) are the kind of feedforward-plus-PI structure already demonstrated, in simulation only, in HeatPumpTestBench-SL. This repo does not include PLC code.
 
 ## 2. PED screening (Directive 2014/68/EU, Article 4 thresholds)
 

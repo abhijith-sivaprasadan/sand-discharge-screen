@@ -18,7 +18,8 @@ Install: `pip install -r requirements.txt`; the C core builds with gcc on first 
 ## State after Phase A (24 Dec 2026)
 Gate 8 FAILED overall (coupled model passes; oil Nusselt A3 and pressure drop A4 fail). Gate 9 FAILED (M1-M4; numerics pass). Gate 10 passed (verification only). Six more strict expected failures are in tests/conftest.py, 13 in total. README and docs/DESIGN_NOTE.md are built around the buried-pipe question.
 Gate 11 passed (24 Dec 2026): air loop, steam generator, fan, pipe wall and pressure screening; flow-capped and atmospheric short-pass runs were added after the first results and are labelled so.
-Next: control (Gate 12), a bench test of sand conductivity, optional Fluent cell. The older milestones below on packed beds are stopped.
+Gate 12 FAILED overall on D5 only (24 Dec 2026): fan, bypass and feedwater control holds pressure under load changes in simulation; constant demand lasts 5.8 % longer than Gate 11. 14 recorded failures in total.
+Next: a bench test of sand conductivity, optional Fluent cell. The older milestones below on packed beds are stopped.
 
 ## Known gaps (roadmap, proposed milestones not tags)
 v0.2 DONE as Gate 7 with illustrative inputs; next: read Tetteh 2024 and the DLR/Davenport sources in full, resolve possible double counting of the quartz peak in cp(600 C) | v0.3 bounded higher-order scheme (fix D3c ratio and one overshoot) | v0.4 axial-radial packed bed vs all nine DLR runs (core is near-adiabatic, outer region cooler; 1-D model applies lateral loss to the whole bed) | v0.5 embedded tubes, pitch, fins | v0.6 tube-network pressure drop (Darcy-Weisbach, bends; Ergun is packed bed only) and HTF | v0.7 full evaporator, steam | v0.8 controls (see HeatPumpTestBench-SL for the PI/Stateflow pattern) | v0.9 mechanical/instrumentation/safety | v1.0 release plus manuscript. Also: radial external-surface temperature solved consistently with convection and radiation; CI; pinned dependencies.

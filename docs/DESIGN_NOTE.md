@@ -22,6 +22,7 @@ A closed air loop carries the heat to a small steam generator, with the fan in t
 - **Start at atmospheric pressure.** With 3 m passes it needs about 99 m of finned pipe, against 90 m at 10 bar, and keeps the hot pipework out of the pressure rules.
 - **Size the fan for the end of the discharge.** It averages 0.7 kW but climbs to 3 kW over the last 90 minutes.
 - **Keep the steam generator small.** At 5 bar it stays in pressure category II only up to about 45 litres (screening, not an assessment).
+- **Size for the last peak, not the average.** In a control simulation, pressure held through 60-130 % demand swings for 7 hours, then failed on a late peak. About 5 % more pipe fixes it.
 - **A 1000 C store and a pressurised loop do not mix.** At 1000 C, creep limits a 20 x 2 mm heat-resistant steel pipe to about 6 bar.
 
 ## Why these numbers are not a design
@@ -34,6 +35,6 @@ The same type of model missed a measured store badly: 6.8 h predicted, 17.6 h me
 4. **Pressure drop of one serpentine** at working flow. Standard correlations give 1.5 to 2.9 times the published CFD values, which matters for the fan but not for the heat limit.
 
 ## Not covered
-Cost, thermal stress, corrosion, expansion, heat losses, control dynamics, and charging. Moving the sand could give roughly ten times more heat per square metre, at the price of moving parts.
+Cost, thermal stress, corrosion, expansion, heat losses, and charging. Moving the sand could give roughly ten times more heat per square metre, at the price of moving parts.
 
-Basis: [Gate 8](GATE8_RESULT.md), [Gate 9](GATE9_RESULT.md), [Gate 10](GATE10_RESULT.md), [Gate 11](GATE11_RESULT.md).
+Basis: [Gate 8](GATE8_RESULT.md), [Gate 9](GATE9_RESULT.md), [Gate 10](GATE10_RESULT.md), [Gate 11](GATE11_RESULT.md), [Gate 12](GATE12_RESULT.md).
