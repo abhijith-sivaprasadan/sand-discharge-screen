@@ -1,0 +1,10 @@
+{
+ "note": "Replace every value with your own measurement before analysing. These are the design values.",
+ "tube_inside_radius_m": 0.0625,
+ "sand_height_m": 0.300,
+ "rod_radius_m": 0.003,
+ "rod_heat_capacity_J_per_K": 18.7,
+ "sand_mass_kg": 5.9,
+ "thermocouple_radius_m": [0.012, 0.025, 0.045],
+ "zero_offset_K": {"T_rod": 0.0, "T_1": 0.0, "T_2": 0.0, "T_3": 0.0, "T_room": 0.0}
+}

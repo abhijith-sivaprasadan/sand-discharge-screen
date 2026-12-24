@@ -14,7 +14,7 @@ A sand store holds plenty of heat, but it has to reach the pipe by conducting th
 5. **Fan and bypass control can hold the steam pressure, until the fan runs out.** In simulation, demand swings between 60 and 130 % stay within 0.1 bar of the 5 bar setpoint for 7 hours. Then a 130 % peak meets a cooling store and pressure is lost. About 5 % more pipe removes that.
 6. **The model failed against a measured store.** With conductivity borrowed from another silica sand it predicted a 6.8 h discharge; the measurement was 17.6 h. So the first thing to do on a real store is measure its own sand and heat losses.
 
-The one-page version, with what I would test first: [docs/DESIGN_NOTE.md](docs/DESIGN_NOTE.md).
+The one-page version, with what I would test first: [docs/DESIGN_NOTE.md](docs/DESIGN_NOTE.md). A plan to measure the conductivity of a real sand is in [docs/BENCH_TEST_PLAN.md](docs/BENCH_TEST_PLAN.md); nothing has been measured yet.
 
 ## How far to trust it
 Each gate's question, inputs and pass limits were committed before its code was run. Failures are kept and never tuned away.
