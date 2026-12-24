@@ -62,7 +62,7 @@ int bed1d_run(const double *p, const double *cf, const double *tg, int nsteps,
     for (int n = 0; n < nsteps; ++n) {
         const double Tn = Tin[n], g = G[n];
         double Estep_store = 0.0;
-        const int bdf2 = (order == 2 && n >= 1);
+        const int bdf2 = (order >= 2 && n >= 1);
         const double a1 = bdf2 ? 1.5 : 1.0;
         if (order == 2) for (int i = 0; i < N; ++i) Tgx[i] = bdf2 ? 2.0 * Tg[i] - Tgp[i] : Tg[i];
         /* assemble */
@@ -111,6 +111,50 @@ int bed1d_run(const double *p, const double *cf, const double *tg, int nsteps,
             /* store a_up and kd for lower/upper blocks via Gm (reused): */
             Gm[4 * i + 0] = a_up; Gm[4 * i + 1] = kd; Gm[4 * i + 2] = 0; Gm[4 * i + 3] = 0;
         }
+        if (order == 3) {
+            /* Gate 3b: implicit linear-upwind gas + BDF2, banded LU (kl=4, ku=2), no pivoting */
+            const int n2 = 2 * N;
+            double *ab = calloc((size_t)n2 * 7, sizeof(double));
+            double *rh = malloc(sizeof(double) * n2);
+            if (!ab || !rh) return 1;
+#define AB(r, c) ab[(size_t)(r) * 7 + ((c) - (r) + 4)]
+            for (int i = 0; i < N; ++i) {
+                double a = Gm[4 * i + 0], kd = Gm[4 * i + 1], Hv = -Bb[4 * i + 1];
+                double dg = Bb[4 * i + 0] + ((i >= 1) ? 0.5 * a : 0.0);
+                AB(2 * i, 2 * i) = dg;
+                AB(2 * i, 2 * i + 1) = -Hv;
+                if (i == 1) AB(2 * i, 2 * i - 2) = -1.5 * a;
+                if (i >= 2) { AB(2 * i, 2 * i - 2) = -2.0 * a; AB(2 * i, 2 * i - 4) = 0.5 * a; }
+                AB(2 * i + 1, 2 * i + 1) = Bb[4 * i + 3];
+                AB(2 * i + 1, 2 * i) = -Hv;
+                if (i > 0) AB(2 * i + 1, 2 * i - 1) = -kd;
+                if (i < N - 1) AB(2 * i + 1, 2 * i + 3) = -kd;
+                rh[2 * i] = Rr[2 * i]; rh[2 * i + 1] = Rr[2 * i + 1];
+            }
+            for (int k = 0; k < n2; ++k) {
+                double piv = AB(k, k);
+                for (int r = k + 1; r <= k + 4 && r < n2; ++r) {
+                    double f = AB(r, k) / piv;
+                    if (f == 0.0) continue;
+                    for (int c = k; c <= k + 2 && c < n2; ++c) AB(r, c) -= f * AB(k, c);
+                    rh[r] -= f * rh[k];
+                }
+            }
+            for (int r = n2 - 1; r >= 0; --r) {
+                double v = rh[r];
+                for (int c = r + 1; c <= r + 2 && c < n2; ++c) v -= AB(r, c) * rh[c];
+                rh[r] = v / AB(r, r);
+            }
+#undef AB
+            for (int i = 0; i < N; ++i) {
+                double xg = rh[2 * i], xs = rh[2 * i + 1];
+                Tgp[i] = Tg[i]; Tsp[i] = Ts[i];
+                Estep_store += Hh[2 * i] * (xg - Tg[i]) * dz + Hh[2 * i + 1] * (xs - Ts[i]) * dz;
+                Eloss += Lv * (xs - Tamb) * dz * dt;
+                Tg[i] = xg; Ts[i] = xs;
+            }
+            free(ab); free(rh);
+        } else {
         /* forward elimination. Lower block A_i = diag(-a_up_i, -kd), upper C_i = diag(0,-kd) */
         /* work arrays: modified B (in place) and modified rhs */
         for (int i = 1; i < N; ++i) {
@@ -144,6 +188,7 @@ int bed1d_run(const double *p, const double *cf, const double *tg, int nsteps,
             Estep_store += Hh[2 * i] * (xg - Tg[i]) * dz + Hh[2 * i + 1] * (xs - Ts[i]) * dz;
             Eloss += Lv * (xs - Tamb) * dz * dt;
             Tg[i] = xg; Ts[i] = xs;
+        }
         }
         /* enthalpy flows through the gas (use cp at inlet / outlet temperature) */
         double cin, cout;

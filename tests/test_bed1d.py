@@ -132,3 +132,51 @@ def test_E2_c_core_matches_python_reference_order2():
     p = bed1d.simulate_py(b, Tin, G, 295.0, 293.0, heights_m=(0.02, 0.05, 0.09))
     assert np.max(np.abs(c["Tg"] - p["Tg"])) < 1e-9
     assert np.max(np.abs(c["Ts"] - p["Ts"])) < 1e-9
+
+
+# ---- Gate 3b (gates/GATE3B_SPEC.md): implicit second-order option (order=3) -----------------
+def _run_o3(N, dt, factor, order=3):
+    from dataclasses import replace
+    b, G = _const_bed(N, dt, factor)
+    b = replace(b, order=order)
+    ntu, rate, shift = _ntu_tau(b, G)
+    t_end = (ntu + 8 * np.sqrt(ntu) + 40) / rate
+    n = int(t_end / dt)
+    t = (np.arange(n) + 1) * dt
+    T0, Tin = 300.0, 400.0
+    r = bed1d.simulate(b, np.full(n, Tin), np.full(n, G), T0, T0, heights_m=(b.H * (1 - 0.5 / N),))
+    num = (r["Tg"][:, 0] - T0) / (Tin - T0)
+    ana = bed1d.anzelius_schumann_outlet(ntu, rate * (t - shift))
+    return num, ana
+
+
+@pytest.mark.parametrize("factor", [1 / 3, 1.0, 3.0])
+def test_D3_implicit_second_order(factor):
+    errs = []
+    for N, dt in [(200, 5.0), (400, 2.5)]:
+        num, ana = _run_o3(N, dt, factor)
+        errs.append(float(np.sqrt(np.mean((num - ana) ** 2))))
+    print(f"order3 NTUx{factor:.2f}: e(200,5)={errs[0]:.5f} e(400,2.5)={errs[1]:.5f} ratio={errs[0] / errs[1]:.2f}")
+    assert errs[0] <= 0.02 and errs[1] <= 0.02   # D3a, D3b
+    assert errs[0] / errs[1] >= 2.0              # D3c
+
+
+@pytest.mark.parametrize("factor", [0.1, 1 / 3, 1.0, 3.0, 10.0])
+@pytest.mark.parametrize("N,dt", [(100, 10.0), (200, 5.0), (400, 2.5), (800, 1.25)])
+def test_S_stability_sweep_order3(N, dt, factor):
+    num, _ = _run_o3(N, dt, factor)
+    print(f"S order3 N={N} dt={dt} f={factor:.2f}: min={np.nanmin(num):.4f} max={np.nanmax(num):.4f}")
+    assert np.all(np.isfinite(num))
+    assert np.min(num) >= -0.05 and np.max(num) <= 1.05
+
+
+def test_E3_c_core_matches_python_reference_order3():
+    from dataclasses import replace
+    b = replace(Bed(N=24, dt=10.0, H=0.1, U_w=4.0, t_w=0.004, k_eff=1.2), order=3)
+    n = 60
+    Tin = 300.0 + 150.0 * (1 - np.exp(-np.arange(n) / 15.0))
+    G = np.linspace(0.35, 0.40, n)
+    c = bed1d.simulate(b, Tin, G, 295.0, 293.0, heights_m=(0.02, 0.05, 0.09))
+    p = bed1d.simulate_py(b, Tin, G, 295.0, 293.0, heights_m=(0.02, 0.05, 0.09))
+    assert np.max(np.abs(c["Tg"] - p["Tg"])) < 1e-9
+    assert np.max(np.abs(c["Ts"] - p["Ts"])) < 1e-9

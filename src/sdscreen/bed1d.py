@@ -129,7 +129,7 @@ def simulate_py(b: Bed, Tin_K, G, T0_K, Tamb_K, heights_m=(0.025, 0.048, 0.075, 
     Tgp, Tsp = Tg.copy(), Ts.copy()
     for n in range(len(Tin_K)):
         g = float(G[n])
-        bdf2 = b.order == 2 and n >= 1
+        bdf2 = b.order >= 2 and n >= 1
         a1 = 1.5 if bdf2 else 1.0
         Tgx = 2.0 * Tg - Tgp if bdf2 else Tg.copy()
         Tf = 0.5 * (Tg + Ts)
@@ -159,6 +159,11 @@ def simulate_py(b: Bed, Tin_K, G, T0_K, Tamb_K, heights_m=(0.025, 0.048, 0.075, 
                 r[ig] -= a_up[i] * (dR - dL)
             if i == 0:
                 r[ig] += a_up[i] * Tin_K[n]
+            elif b.order == 3:
+                if i == 1:
+                    M[ig, ig] += 0.5 * a_up[i]; M[ig, 2 * (i - 1)] = -1.5 * a_up[i]
+                else:
+                    M[ig, ig] += 0.5 * a_up[i]; M[ig, 2 * (i - 1)] = -2.0 * a_up[i]; M[ig, 2 * (i - 2)] = 0.5 * a_up[i]
             else:
                 M[ig, 2 * (i - 1)] = -a_up[i]
             nb = 1.0 if i in (0, N - 1) else 2.0
