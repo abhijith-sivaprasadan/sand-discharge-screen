@@ -1,0 +1,182 @@
+.FF..F..s..F...FF.....F................F........F.......                 [100%]
+=================================== FAILURES ===================================
+____________________ test_D_anzelius_schumann[200-5.0-1.0] _____________________
+
+N = 200, dt = 5.0, factor = 1.0
+
+    @pytest.mark.parametrize("factor", [1 / 3, 1.0, 3.0])
+    @pytest.mark.parametrize("N,dt", [(200, 5.0), (400, 2.5)])
+    def test_D_anzelius_schumann(N, dt, factor):
+        err = _analytic_error(N, dt, factor)
+        print(f"Anzelius-Schumann RMS error N={N} dt={dt} NTUx{factor:.2f}: {err:.4f}")
+>       assert err <= 0.02
+E       assert 0.03388327881408776 <= 0.02
+
+tests/test_bed1d.py:47: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Anzelius-Schumann RMS error N=200 dt=5.0 NTUx1.00: 0.0339
+____________________ test_D_anzelius_schumann[200-5.0-3.0] _____________________
+
+N = 200, dt = 5.0, factor = 3.0
+
+    @pytest.mark.parametrize("factor", [1 / 3, 1.0, 3.0])
+    @pytest.mark.parametrize("N,dt", [(200, 5.0), (400, 2.5)])
+    def test_D_anzelius_schumann(N, dt, factor):
+        err = _analytic_error(N, dt, factor)
+        print(f"Anzelius-Schumann RMS error N={N} dt={dt} NTUx{factor:.2f}: {err:.4f}")
+>       assert err <= 0.02
+E       assert 0.06423185369003935 <= 0.02
+
+tests/test_bed1d.py:47: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Anzelius-Schumann RMS error N=200 dt=5.0 NTUx3.00: 0.0642
+____________________ test_D_anzelius_schumann[400-2.5-3.0] _____________________
+
+N = 400, dt = 2.5, factor = 3.0
+
+    @pytest.mark.parametrize("factor", [1 / 3, 1.0, 3.0])
+    @pytest.mark.parametrize("N,dt", [(200, 5.0), (400, 2.5)])
+    def test_D_anzelius_schumann(N, dt, factor):
+        err = _analytic_error(N, dt, factor)
+        print(f"Anzelius-Schumann RMS error N={N} dt={dt} NTUx{factor:.2f}: {err:.4f}")
+>       assert err <= 0.02
+E       assert 0.040372623786706016 <= 0.02
+
+tests/test_bed1d.py:47: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Anzelius-Schumann RMS error N=400 dt=2.5 NTUx3.00: 0.0404
+___________________ test_D2_second_order[0.3333333333333333] ___________________
+
+factor = 0.3333333333333333
+
+    @pytest.mark.parametrize("factor", [1 / 3, 1.0, 3.0])
+    def test_D2_second_order(factor):
+        e1 = _analytic_error_o2(200, 5.0, factor)
+        e2 = _analytic_error_o2(400, 2.5, factor)
+        print(f"order2 NTUx{factor:.2f}: e(200,5)={e1:.5f} e(400,2.5)={e2:.5f} ratio={e1 / e2:.2f}")
+        assert e1 <= 0.02   # D2a
+>       assert e2 <= 0.02   # D2b
+        ^^^^^^^^^^^^^^^^^
+E       assert 2.1426897281455368e+18 <= 0.02
+
+tests/test_bed1d.py:121: AssertionError
+----------------------------- Captured stdout call -----------------------------
+order2 NTUx0.33: e(200,5)=0.00040 e(400,2.5)=2142689728145536768.00000 ratio=0.00
+______________ test_D3_implicit_second_order[0.3333333333333333] _______________
+
+factor = 0.3333333333333333
+
+    @pytest.mark.parametrize("factor", [1 / 3, 1.0, 3.0])
+    def test_D3_implicit_second_order(factor):
+        errs = []
+        for N, dt in [(200, 5.0), (400, 2.5)]:
+            num, ana = _run_o3(N, dt, factor)
+            errs.append(float(np.sqrt(np.mean((num - ana) ** 2))))
+        print(f"order3 NTUx{factor:.2f}: e(200,5)={errs[0]:.5f} e(400,2.5)={errs[1]:.5f} ratio={errs[0] / errs[1]:.2f}")
+        assert errs[0] <= 0.02 and errs[1] <= 0.02   # D3a, D3b
+>       assert errs[0] / errs[1] >= 2.0              # D3c
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert (0.001479101559567255 / 0.000771024017941225) >= 2.0
+
+tests/test_bed1d.py:161: AssertionError
+----------------------------- Captured stdout call -----------------------------
+order3 NTUx0.33: e(200,5)=0.00148 e(400,2.5)=0.00077 ratio=1.92
+______________________ test_D3_implicit_second_order[1.0] ______________________
+
+factor = 1.0
+
+    @pytest.mark.parametrize("factor", [1 / 3, 1.0, 3.0])
+    def test_D3_implicit_second_order(factor):
+        errs = []
+        for N, dt in [(200, 5.0), (400, 2.5)]:
+            num, ana = _run_o3(N, dt, factor)
+            errs.append(float(np.sqrt(np.mean((num - ana) ** 2))))
+        print(f"order3 NTUx{factor:.2f}: e(200,5)={errs[0]:.5f} e(400,2.5)={errs[1]:.5f} ratio={errs[0] / errs[1]:.2f}")
+        assert errs[0] <= 0.02 and errs[1] <= 0.02   # D3a, D3b
+>       assert errs[0] / errs[1] >= 2.0              # D3c
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert (0.002217262344124977 / 0.0011670862259153872) >= 2.0
+
+tests/test_bed1d.py:161: AssertionError
+----------------------------- Captured stdout call -----------------------------
+order3 NTUx1.00: e(200,5)=0.00222 e(400,2.5)=0.00117 ratio=1.90
+_________________ test_S_stability_sweep_order3[100-10.0-10.0] _________________
+
+N = 100, dt = 10.0, factor = 10.0
+
+    @pytest.mark.parametrize("factor", [0.1, 1 / 3, 1.0, 3.0, 10.0])
+    @pytest.mark.parametrize("N,dt", [(100, 10.0), (200, 5.0), (400, 2.5), (800, 1.25)])
+    def test_S_stability_sweep_order3(N, dt, factor):
+        num, _ = _run_o3(N, dt, factor)
+        print(f"S order3 N={N} dt={dt} f={factor:.2f}: min={np.nanmin(num):.4f} max={np.nanmax(num):.4f}")
+        assert np.all(np.isfinite(num))
+>       assert np.min(num) >= -0.05 and np.max(num) <= 1.05
+E       assert (np.float64(-3.1160194112089814e-07) >= -0.05 and np.float64(1.0859588528040336) <= 1.05)
+E        +  where np.float64(-3.1160194112089814e-07) = <function min at 0x7f77f83b71f0>(array([-5.68434189e-16,  2.84217094e-15,  7.38964445e-15,  1.30739863e-14,\n        1.81898940e-14,  2.27373675e-14,  2...2845e+00,  1.07205701e+00,  1.08595885e+00,  1.08146763e+00,\n        1.06481285e+00,  1.04261371e+00,  1.02064650e+00]))
+E        +    where <function min at 0x7f77f83b71f0> = np.min
+E        +  and   np.float64(1.0859588528040336) = <function max at 0x7f77f83b6eb0>(array([-5.68434189e-16,  2.84217094e-15,  7.38964445e-15,  1.30739863e-14,\n        1.81898940e-14,  2.27373675e-14,  2...2845e+00,  1.07205701e+00,  1.08595885e+00,  1.08146763e+00,\n        1.06481285e+00,  1.04261371e+00,  1.02064650e+00]))
+E        +    where <function max at 0x7f77f83b6eb0> = np.max
+
+tests/test_bed1d.py:170: AssertionError
+----------------------------- Captured stdout call -----------------------------
+S order3 N=100 dt=10.0 f=10.00: min=-0.0000 max=1.0860
+__________________________________ test_gate6 __________________________________
+
+    def test_gate6():
+>       res = run_all()
+              ^^^^^^^^^
+
+tests/test_crosscheck.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_crosscheck.py:24: in run_all
+    tC, fC = X.fem_fraction(k, Rc, tg)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 0.5, Rc = 0.0
+t_eval = array([   0.        ,  467.82554542,  935.65109084, 1403.47663626,
+       1871.30218168, 2339.12772711, 2806.95327253,...6549.55763589, 7017.38318132,
+       7485.20872674, 7953.03427216, 8420.85981758, 8888.685363  ,
+       9356.51090842])
+nel = 200, grade = 1.04, n_rannacher = 4
+
+    def fem_fraction(k, Rc, t_eval, nel=200, grade=1.04, n_rannacher=4):
+        """P2 finite elements, graded mesh, Crank-Nicolson after Rannacher start-up (backward Euler half steps)."""
+        from scipy.sparse import csc_matrix
+        from scipy.sparse.linalg import splu
+>       import skfem as fem
+E       ModuleNotFoundError: No module named 'skfem'
+
+src/sdscreen/crosscheck.py:41: ModuleNotFoundError
+________________________________ test_P3_steam _________________________________
+
+    def test_P3_steam():
+>       r = P.steam_duty(1.0, 293.15, 101325.0)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_process.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+m_dot = 1.0, T_feed_K = 293.15, p_Pa = 101325.0
+
+    def steam_duty(m_dot, T_feed_K, p_Pa):
+        """Feedwater at T_feed (liquid, pressure p) to saturated steam at p.  CoolProp (IAPWS)."""
+>       import CoolProp.CoolProp as CP
+E       ModuleNotFoundError: No module named 'CoolProp'
+
+src/sdscreen/process.py:42: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_bed1d.py::test_D_anzelius_schumann[200-5.0-1.0] - assert 0.03388327881408776 <= 0.02
+FAILED tests/test_bed1d.py::test_D_anzelius_schumann[200-5.0-3.0] - assert 0.06423185369003935 <= 0.02
+FAILED tests/test_bed1d.py::test_D_anzelius_schumann[400-2.5-3.0] - assert 0.040372623786706016 <= 0.02
+FAILED tests/test_bed1d.py::test_D2_second_order[0.3333333333333333] - assert 2.1426897281455368e+18 <= 0.02
+FAILED tests/test_bed1d.py::test_D3_implicit_second_order[0.3333333333333333] - assert (0.001479101559567255 / 0.000771024017941225) >= 2.0
+FAILED tests/test_bed1d.py::test_D3_implicit_second_order[1.0] - assert (0.002217262344124977 / 0.0011670862259153872) >= 2.0
+FAILED tests/test_bed1d.py::test_S_stability_sweep_order3[100-10.0-10.0] - assert (np.float64(-3.1160194112089814e-07) >= -0.05 and np.float64(1.0859588528040336) <= 1.05)
+ +  where np.float64(-3.1160194112089814e-07) = <function min at 0x7f77f83b71f0>(array([-5.68434189e-16,  2.84217094e-15,  7.38964445e-15,  1.30739863e-14,\n        1.81898940e-14,  2.27373675e-14,  2...2845e+00,  1.07205701e+00,  1.08595885e+00,  1.08146763e+00,\n        1.06481285e+00,  1.04261371e+00,  1.02064650e+00]))
+ +    where <function min at 0x7f77f83b71f0> = np.min
+ +  and   np.float64(1.0859588528040336) = <function max at 0x7f77f83b6eb0>(array([-5.68434189e-16,  2.84217094e-15,  7.38964445e-15,  1.30739863e-14,\n        1.81898940e-14,  2.27373675e-14,  2...2845e+00,  1.07205701e+00,  1.08595885e+00,  1.08146763e+00,\n        1.06481285e+00,  1.04261371e+00,  1.02064650e+00]))
+ +    where <function max at 0x7f77f83b6eb0> = np.max
+FAILED tests/test_crosscheck.py::test_gate6 - ModuleNotFoundError: No module named 'skfem'
+FAILED tests/test_process.py::test_P3_steam - ModuleNotFoundError: No module named 'CoolProp'
+9 failed, 46 passed, 1 skipped in 17.97s
