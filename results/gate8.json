@@ -599,109 +599,109 @@
    "rows": [
     {
      "t_s": 60,
-     "Q_kW": 5.729787558386768,
-     "Tout_K": 380.1402514565195,
-     "steam_formula_kg_h": 7.9575535317791495,
+     "Q_kW": 5.526085744792101,
+     "Tout_K": 377.2911555001202,
+     "steam_formula_kg_h": 7.674651579537058,
      "kW_above_1bar_pinch": 0.0,
      "kW_above_5bar_pinch": 0.0
     },
     {
      "t_s": 300,
-     "Q_kW": 2.997541097740539,
-     "Tout_K": 341.9254108247973,
-     "steam_formula_kg_h": 4.162997930711109,
+     "Q_kW": 2.9763037945961117,
+     "Tout_K": 341.6283731428746,
+     "steam_formula_kg_h": 4.133503473033523,
      "kW_above_1bar_pinch": 0.0,
      "kW_above_5bar_pinch": 0.0
     },
     {
      "t_s": 1800,
-     "Q_kW": 1.6428385388865285,
-     "Tout_K": 322.97772688205845,
-     "steam_formula_kg_h": 2.2815812076879363,
+     "Q_kW": 1.6412857131529162,
+     "Tout_K": 322.9560081283538,
+     "steam_formula_kg_h": 2.279424636650209,
      "kW_above_1bar_pinch": 0.0,
      "kW_above_5bar_pinch": 0.0
     },
     {
      "t_s": 3600,
-     "Q_kW": 1.3499825451572018,
-     "Tout_K": 318.88166699521963,
-     "steam_formula_kg_h": 1.8748615477605046,
+     "Q_kW": 1.3494123189183167,
+     "Tout_K": 318.8736914684297,
+     "steam_formula_kg_h": 1.874069615114675,
      "kW_above_1bar_pinch": 0.0,
      "kW_above_5bar_pinch": 0.0
     },
     {
      "t_s": 14400,
-     "Q_kW": 0.9540404776248803,
-     "Tout_K": 313.3437833423065,
-     "steam_formula_kg_h": 1.3249755064778748,
+     "Q_kW": 0.9539873531319563,
+     "Tout_K": 313.34304031122923,
+     "steam_formula_kg_h": 1.3249017269542915,
      "kW_above_1bar_pinch": 0.0,
      "kW_above_5bar_pinch": 0.0
     },
     {
      "t_s": 28800,
-     "Q_kW": 0.7496566215964513,
-     "Tout_K": 310.48514793063293,
-     "steam_formula_kg_h": 1.0411263307790148,
+     "Q_kW": 0.7496329700699123,
+     "Tout_K": 310.484817126172,
+     "steam_formula_kg_h": 1.0410934834375343,
      "kW_above_1bar_pinch": 0.0,
      "kW_above_5bar_pinch": 0.0
     }
    ],
-   "outlet_below_383K_after_s": 60.0,
-   "mean_steam_formula_first_1899s": 3.365341910496129
+   "outlet_below_383K_after_s": 52.0,
+   "mean_steam_formula_first_1899s": 3.3667314077706836
   },
   "773K": {
    "rows": [
     {
      "t_s": 60,
-     "Q_kW": 9.51245257280937,
-     "Tout_K": 433.0468771110588,
-     "steam_formula_kg_h": 13.210934924776366,
-     "kW_above_1bar_pinch": 3.57820157280937,
+     "Q_kW": 9.174271825082043,
+     "Tout_K": 428.3168779820419,
+     "steam_formula_kg_h": 12.74126805213319,
+     "kW_above_1bar_pinch": 3.240020825082049,
      "kW_above_5bar_pinch": 0.0
     },
     {
      "t_s": 300,
-     "Q_kW": 4.97644410665226,
-     "Tout_K": 369.603537304394,
-     "steam_formula_kg_h": 6.911306915494398,
+     "Q_kW": 4.94118645759004,
+     "Tout_K": 369.11040264053105,
+     "steam_formula_kg_h": 6.862340941283603,
      "kW_above_1bar_pinch": 0.0,
      "kW_above_5bar_pinch": 0.0
     },
     {
      "t_s": 1800,
-     "Q_kW": 2.727400191839006,
-     "Tout_K": 338.14705780436947,
-     "steam_formula_kg_h": 3.787825082166616,
+     "Q_kW": 2.724822228695908,
+     "Tout_K": 338.1110008629161,
+     "steam_formula_kg_h": 3.7842447958985623,
      "kW_above_1bar_pinch": 0.0,
      "kW_above_5bar_pinch": 0.0
     },
     {
      "t_s": 3600,
-     "Q_kW": 2.2412078640038176,
-     "Tout_K": 331.34687978521924,
-     "steam_formula_kg_h": 3.112599092360787,
+     "Q_kW": 2.240261188407857,
+     "Tout_K": 331.3336390115369,
+     "steam_formula_kg_h": 3.1112843452335466,
      "kW_above_1bar_pinch": 0.0,
      "kW_above_5bar_pinch": 0.0
     },
     {
      "t_s": 14400,
-     "Q_kW": 1.5838745683795432,
-     "Tout_K": 322.1530213628479,
-     "steam_formula_kg_h": 2.1996917925963078,
+     "Q_kW": 1.583786372401524,
+     "Tout_K": 322.15178780090815,
+     "steam_formula_kg_h": 2.1995693056438292,
      "kW_above_1bar_pinch": 0.0,
      "kW_above_5bar_pinch": 0.0
     },
     {
      "t_s": 28800,
-     "Q_kW": 1.2445615105555285,
-     "Tout_K": 317.4071850644857,
-     "steam_formula_kg_h": 1.7284523628352346,
+     "Q_kW": 1.2445222448724338,
+     "Tout_K": 317.4066358710497,
+     "steam_formula_kg_h": 1.728397830486172,
      "kW_above_1bar_pinch": 0.0,
      "kW_above_5bar_pinch": 0.0
     }
    ],
-   "outlet_below_383K_after_s": 190.0,
-   "mean_steam_formula_first_1899s": 5.587057982284853
+   "outlet_below_383K_after_s": 184.0,
+   "mean_steam_formula_first_1899s": 5.589364791532386
   }
  },
  "section_24h": [

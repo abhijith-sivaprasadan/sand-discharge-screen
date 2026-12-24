@@ -1,44 +1,56 @@
 # sand-discharge-screen
 
-Verification-first screening models for heat discharge from a sand-type particle thermal store.
-Generic physics only. No knowledge of, and no claim to model, any company's proprietary design.
-Pre-registered gates: each gate's specification was committed before its code or run, and failed gates are reported as failed, not tuned.
+**How much steam can a hot sand store actually sustain, what limits it, and what fixes that?**
 
-## What this repo is
-- `bed1d`: 1-D two-phase packed-bed solver (finite volume, C core with a dense Python reference), three numerical orders.
-- `radial`: tube-in-sand unit cell with optional contact resistance.
-- `process`: Ergun pressure drop, counterflow effectiveness-NTU with LMTD cross-check, steam duty (CoolProp), layered standby loss and lumped cool-down, and a PED Article 4 threshold screen.
-- `crosscheck`: analytic Bessel-series and finite-element solvers for the unit cell.
-- `gates/`: the pre-registered specifications. `docs/`: result write-ups. `results/`: raw test output.
+A sand store holds plenty of heat, but it has to reach the pipe by conducting through sand, which is a poor conductor. This repo puts numbers on that limit, starting from a published study of a 0.5 m prototype designed by Solstice AB.
 
-## Gate status
-| Gate | Benchmark | Status |
+![Steam rate from the sand against the published pipe capacity, and pipe needed against heat delivered](docs/headline.png)
+
+## Findings
+1. **The sand is the limit, by about 8 times.** The published study gives 45.6 kg/h of steam with the pipe wall held at 500 C. Starting from sand at 500 C, the same pipe averages 5.6 kg/h over the first 32 minutes, and 1.7 kg/h after 8 hours.
+2. **At the published air flow, the heat soon becomes too cool for steam.** Outlet air drops below 110 C after about 3 minutes. A real circuit needs less flow and warm return air.
+3. **Temperature is the strongest lever, then conductivity and fins.** From 312 to 1000 C, the pipe needed per kilowatt falls about 7 times. Fins cut it by about 30 % and raise the share of heat delivered from 58 to 82 %.
+4. **The model failed against a measured store.** With conductivity borrowed from another silica sand it predicted a 6.8 h discharge; the measurement was 17.6 h. So the first thing to do on a real store is measure its own sand and heat losses.
+
+The one-page version, with what I would test first: [docs/DESIGN_NOTE.md](docs/DESIGN_NOTE.md).
+
+## How far to trust it
+Each gate's question, inputs and pass limits were committed before its code was run. Failures are kept and never tuned away.
+
+| Gate | Compared with | Result |
 |---|---|---|
-| 1 | Sandia/Planet A testbed (Martell et al. 2023), Table 4 | FAILED as pre-registered (results/gate1.json) |
-| 2 | DLR/RWTH packed bed to 773 K (Mendeley 10.17632/3pp86gdvh4.2) | FAILED as pre-registered (A: ensemble coverage, D: analytic accuracy); B, C, E passed (docs/GATE2_RESULT.md) |
-| 3a | Second-order numerics (explicit correction) | FAILED as pre-registered: unstable at N=400, dt=2.5 s, NTU/3 (docs/GATE3A_RESULT.md) |
-| 3b | Implicit second order, accuracy and stability | FAILED as pre-registered: observed order ratio 1.90-1.92 at two NTU factors, one of 20 stability cases overshoots 8.6 %; error at most 0.52 % at the production grid (docs/GATE3B_RESULT.md) |
-| 4 | Radial unit cell | Verification V1-V4 passed; discharge time scales as 1/k (docs/GATE4_RESULT.md) |
-| 5 | Process circuit and standby loss | All criteria passed (docs/GATE5_RESULT.md) |
-| 6 | Unit-cell cross-check | Python finite volume, analytic series and finite elements agree within 0.04 % on t50. MATLAB, OpenModelica and ANSYS files are in `crosscheck/` and have NOT been run (docs/GATE6_RESULT.md) |
-| 7 | Temperature-dependent properties and quartz transition, radial enthalpy model | All criteria passed; material assumptions move t50 up to 2.2x, quartz term about 1 %; inputs partly assumed (docs/GATE7_RESULT.md) |
-| - | P&ID and PED screening | Generic sketch, Article 4 thresholds only; screening, not compliance (docs/PID_PED_SCREENING.md) |
+| [8](docs/GATE8_RESULT.md) | Published CFD of the Solstice prototype (Lund University, 2026) | **Failed overall.** Coupled sand and fluid model passes: outlet temperature rise within 15 %. Oil heat transfer and pressure drop do not match |
+| [9](docs/GATE9_RESULT.md) | Measured sand store with plain and finned pipe, 15-70 C (Energies 2024, 17, 5402) | **Failed.** Discharge time, charge time and fin ranking all missed |
+| [10](docs/GATE10_RESULT.md) | Closed form and independent finite elements | Passed. Compares design options; does not predict a unit |
+| [4](docs/GATE4_RESULT.md), [6](docs/GATE6_RESULT.md), [7](docs/GATE7_RESULT.md) | Analytic series, finite elements, MATLAB, OpenModelica | Passed. The basic conduction solver agrees with four other methods within 0.1 % |
+| [5](docs/GATE5_RESULT.md) | Analytic limits, steam tables | Passed: pressure drop, heat exchanger, steam duty, standby loss |
+| 1, [2](docs/GATE2_RESULT.md), [3a](docs/GATE3A_RESULT.md), [3b](docs/GATE3B_RESULT.md) | Packed beds with gas blown through (Sandia/Planet A, DLR/RWTH) | **Failed.** Kept as a record; a different concept from a buried pipe |
 
-## Claim boundaries
-- The packed-bed model has not been validated: Gates 1 and 2 failed. A calibrated variant (fit on DLR runs 1-2, tested on 3-9) is reported as calibrated, not validation.
-- The 300-600 C range of interest is outside every dataset used here (Sandia/Planet A is an analogue; DLR/RWTH reaches 773 K in a shallow bed).
-- Conductivity: only 0.25-0.50 W/mK is sourced (Chung et al., arXiv 2105.02366, ceramic particle beds, not quartz sand). The 1.40 W/mK and 6.8e-4 m2K/W values that appear in Gate 4 are unsourced placeholders. Volumetric heat capacity in the radial model is a placeholder.
-- The process modules are verified against analytic limits and a property library, not against any plant. No pressure drop, duty, area or loss figure for a real unit is claimed.
-- The PED file screens thresholds only; it assigns no category and says nothing about compliance.
+- Gate 8 compares one simulation with another. No data from the prototype itself were available.
+- Nothing here has been checked against measurements above 70 C for a buried pipe.
+- Public information only. The prototype may have changed since the study, and nothing is claimed about Solstice's current design.
+- A generic circuit sketch with pressure-equipment thresholds is in [docs/PID_PED_SCREENING.md](docs/PID_PED_SCREENING.md). It is screening, not compliance.
 
-## Running
-`pip install numpy scipy pandas scikit-fem CoolProp pytest`, the C core compiles itself with gcc on first import, then `python -m pytest tests/`. Gate 2 data are not redistributed: set `SDS_DLR_DIR` to the downloaded dataset (hashes in `data/DLR_MANIFEST.sha256`). Several tests (the original first-order Gate 2 accuracy cases) fail by design, because they record the pre-registered failures.
+## Run it
+Needs Python 3.10 and gcc.
+```
+pip install -r requirements.txt
+python run_gate8.py
+python run_gate9.py
+python run_gate10.py
+python make_figure.py
+python -m pytest tests -n 4
+```
+Each script takes seconds. Recorded gate failures show as `xfailed`; if one ever starts passing, the suite goes red. The Gate 2 test that reads the DLR data skips unless `SDS_DLR_DIR` points to the dataset (Mendeley 10.17632/3pp86gdvh4.2, not redistributed).
+
+## Main sources
+- T. Nagentra Ramachandran, *Numerical Study of Charging and Discharging in a Sand Battery*, MSc thesis, Lund University, 2026, ISRN LUTMDN/TMHP-26/5689-SE. This work extends that study.
+- *Experimental Study of a Silica Sand Sensible Heat Storage System Enhanced by Fins*, Energies 2024, 17, 5402.
+- Maskalunas et al. 2022, OSTI 1977653: silica sand conductivity, heat capacity, wall contact.
+- Baumann and Zunft, elib.dlr.de/96432: quartz sand properties to 800 C.
+- Campanale and Moro, Sci. Rep. 2025, 15, 8352: conductivity of 43 natural sands.
 
 ## Authorship
 I set the research questions, verification gates and claim boundaries and carried out the analysis; AI tools assisted with parts of the coding and with checking the implementation.
 
-## Related
-Control-loop and requirement-based test evidence (Simulink/Stateflow, simulation only, synthetic heat pump) is in the separate HeatPumpTestBench-SL repository.
-
-## Licence
-MIT (see LICENSE).
+Control work (simulation only) is in the separate HeatPumpTestBench-SL repository. MIT licence.

@@ -83,7 +83,7 @@ def verification():
 def steam():
     out = {}
     for name, T0 in (("585K", 585.0), ("773K", 773.15)):
-        r = case("air", T0=T0, t_end=8 * 3600.0, dt=10.0)
+        r = case("air", T0=T0, t_end=8 * 3600.0, dt=2.0)
         rows = []
         for t in (60, 300, 1800, 3600, 4 * 3600, 8 * 3600):
             Q = float(np.interp(t, r["t"], r["Q"])); To = float(np.interp(t, r["t"], r["Tout"]))

@@ -106,3 +106,36 @@ class Cell:
     def probe(self, T, r):
         """Temperature at radius r, mid-way between fins."""
         return np.interp(r, self.r, T[:, -1])
+
+
+def surface_drop(cell, t_end, dt, Rc_fin=0.0):
+    """Pipe surface temperature drop per W/m drawn, at a constant heat rate.  Returns t, theta [K m/W], closure.
+
+    The pipe surface is isothermal; its temperature is solved each step so that exactly 1 W/m leaves the cell.
+    Rc_fin: extra resistance at the fin root [m2K/W].
+    """
+    gin = np.zeros(cell.shape)
+    R = np.full(cell.shape[1], 1e-12) + cell._wall[1]
+    if cell.fins.kind != "none":
+        R[0] += Rc_fin
+    gin[0] = cell._wall[0] / R
+    lu = splu((diags((cell.C / dt + gin).ravel()) + cell.Lap).tocsc())
+    s = lu.solve(gin.ravel()).reshape(cell.shape)          # response to a unit pipe temperature
+    denom = float((gin * (s - 1.0)).sum())
+    T = np.zeros(cell.shape)
+    nt = int(round(t_end / dt))
+    theta = np.zeros(nt)
+    for n in range(nt):
+        a = lu.solve((cell.C / dt * T).ravel()).reshape(cell.shape)
+        Tp = (1.0 - float((gin * a).sum())) / denom        # sum gin (T - Tp) = 1
+        T = a + Tp * s
+        theta[n] = -Tp
+    drawn = nt * dt
+    return {"t": (np.arange(nt) + 1) * dt, "theta": theta, "closure": float(-(cell.C * T).sum() / drawn - 1.0)}
+
+
+def surface_drop_long_time(k, rho_c, r_i, R, t):
+    """Closed form for the plain annulus once the profile is established (t > about 0.3 R^2/alpha)."""
+    a2, b2 = r_i ** 2, R ** 2
+    shape = b2 ** 2 * np.log(R / r_i) / (b2 - a2) ** 2 - (3 * b2 - a2) / (4 * (b2 - a2))
+    return t / (rho_c * np.pi * (b2 - a2)) + shape / (2 * np.pi * k)

@@ -33,7 +33,7 @@ Three-layer pipe, 0.071 kg/s air entering at 300 K. Steam uses the thesis formul
 
 | Time | Sand from 585 K: heat, outlet, steam | Sand from 773 K: heat, outlet, steam |
 |---|---|---|
-| 1 min | 5.7 kW, 380 K, 8.0 kg/h | 9.5 kW, 433 K, 13.2 kg/h |
+| 1 min | 5.5 kW, 377 K, 7.7 kg/h | 9.2 kW, 428 K, 12.7 kg/h |
 | 30 min | 1.6 kW, 323 K, 2.3 kg/h | 2.7 kW, 338 K, 3.8 kg/h |
 | 1 h | 1.4 kW, 319 K, 1.9 kg/h | 2.2 kW, 331 K, 3.1 kg/h |
 | 8 h | 0.7 kW, 310 K, 1.0 kg/h | 1.2 kW, 317 K, 1.7 kg/h |
