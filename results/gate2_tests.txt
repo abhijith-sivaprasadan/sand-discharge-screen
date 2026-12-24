@@ -1,0 +1,14 @@
+run 2026-12-24T00:53Z
+Anzelius-Schumann RMS error N=200 dt=5.0 NTUx0.33: 0.0140
+.Anzelius-Schumann RMS error N=200 dt=5.0 NTUx1.00: 0.0339
+FAnzelius-Schumann RMS error N=200 dt=5.0 NTUx3.00: 0.0642
+FAnzelius-Schumann RMS error N=400 dt=2.5 NTUx0.33: 0.0074
+.Anzelius-Schumann RMS error N=400 dt=2.5 NTUx1.00: 0.0191
+.Anzelius-Schumann RMS error N=400 dt=2.5 NTUx3.00: 0.0404
+        print(f"Anzelius-Schumann RMS error N={N} dt={dt} NTUx{factor:.2f}: {err:.4f}")
+        print(f"Anzelius-Schumann RMS error N={N} dt={dt} NTUx{factor:.2f}: {err:.4f}")
+        print(f"Anzelius-Schumann RMS error N={N} dt={dt} NTUx{factor:.2f}: {err:.4f}")
+FAILED tests/test_bed1d.py::test_D_anzelius_schumann[200-5.0-1.0] - assert 0....
+FAILED tests/test_bed1d.py::test_D_anzelius_schumann[200-5.0-3.0] - assert 0....
+FAILED tests/test_bed1d.py::test_D_anzelius_schumann[400-2.5-3.0] - assert 0....
+3 failed, 12 passed in 4.76s
