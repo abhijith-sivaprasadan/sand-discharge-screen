@@ -80,3 +80,14 @@ def test_P4_standby():
     T_num = P.lumped_cooldown_numeric(600.0, 300.0, C, R, 3 * tau, n=20000)
     print(f"P4c cool-down at 3 tau: analytic {T_ana:.4f} K numeric {T_num:.4f} K tau {tau / 3600:.1f} h")
     assert abs(T_num - T_ana) / (T_ana - 300.0) <= 1e-3                 # 0.1 % of the remaining excess
+
+
+def test_P5_ped_screen_thresholds():
+    s = P.ped_article4_screen
+    assert "outside" in s("vessel", 0.5, V_L=100)
+    assert "sound engineering" in s("vessel", 10, V_L=5)          # PS*V = 50, not above
+    assert "Annex II" in s("vessel", 10, V_L=5.1)
+    assert "sound engineering" in s("piping", 10, DN=100)         # PS*DN = 1000, not above
+    assert "Annex II" in s("piping", 10, DN=101)
+    assert "sound engineering" in s("piping", 40, DN=32)          # DN not above 32
+    assert "Table 5" in s("vessel", 6, V_L=3, heated_steam_gen_above_110C=True)

@@ -83,3 +83,21 @@ def lumped_cooldown_numeric(T0, T_inf, C, R, t_end, n=200000):
     for _ in range(n):
         T = (C / dt * T + T_inf / R) / (C / dt + 1.0 / R)
     return T
+
+
+def ped_article4_screen(item, PS_bar, V_L=None, DN=None, heated_steam_gen_above_110C=False):
+    """Screening ONLY against the Art. 4(1) thresholds of Directive 2014/68/EU (fluid Group 2: non-dangerous gases/liquids, steam).
+    Returns a text verdict; it does not assign a conformity category and is not a compliance assessment."""
+    if PS_bar <= 0.5:
+        return "outside PED scope (PS <= 0.5 bar)"
+    if heated_steam_gen_above_110C and (V_L or 0) > 2:
+        return "Art. 4(1)(b) heated steam generator, V > 2 L: Annex II Table 5 applies, category must be assessed"
+    if item == "vessel":
+        if V_L > 1 and (PS_bar * V_L > 50 or PS_bar > 1000):
+            return "above Art. 4(1)(a) Group 2 limits: Annex II vessel table applies"
+        return "within Art. 4(3) sound engineering practice (Group 2 vessel)"
+    if item == "piping":
+        if DN > 32 and PS_bar * DN > 1000:
+            return "above Art. 4(1)(c) Group 2 gas piping limits: Annex II piping table applies"
+        return "within Art. 4(3) sound engineering practice (Group 2 piping, gas)"
+    raise ValueError(item)
