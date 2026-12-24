@@ -12,6 +12,7 @@ Generic physics only. No knowledge of, and no claim to model, any company's prop
 | Gate 3b (implicit second order, D + stability) | FAILED as pre-registered (D3c ratio 1.90-1.92 at two NTU factors; one of 20 stability cases overshoots 8.6%); <=0.52% error at the production grid (docs/GATE3B_RESULT.md) |
 | Gate 4 (radial unit cell, conductivity band) | Verification V1-V4 passed; t50 scales as 1/k, carried k band (0.25-1.40 W/mK) gives 5.6x spread; generic, no sand data (docs/GATE4_RESULT.md) |
 | Gate 5 (process circuit, standby loss) | All criteria passed; generic verified building blocks, no design claims (docs/GATE5_RESULT.md) |
+| Gate 6 (unit-cell cross-check) | Python FV, analytic series and FEM agree within 0.04 % on t50; MATLAB, OpenModelica, ANSYS files prepared, NOT RUN (docs/GATE6_RESULT.md) |
 
 Gate 1: all three measured temperatures lie inside the declared-uncertainty band (criterion A), but the
 nominal model misses charge by -14.8 % and hold by -8.2 % (criterion B: 5 %). Energy closure 4e-13,
