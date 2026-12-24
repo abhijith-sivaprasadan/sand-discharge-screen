@@ -1,0 +1,292 @@
+{
+ "criteria": {
+  "M1 plain discharge": {
+   "value": 61.204889147473395,
+   "limit": 25,
+   "passed": false
+  },
+  "M2 plain charge": {
+   "value": null,
+   "limit": 25,
+   "passed": false
+  },
+  "M3 ranking": {
+   "value": 1.0,
+   "limit": 0,
+   "passed": false
+  },
+  "M4 reduction by fins": {
+   "value": 28.23966339745575,
+   "limit": 10,
+   "passed": false
+  },
+  "V1 energy balance": {
+   "value": 1.4623937123262114e-11,
+   "limit": 1e-09,
+   "passed": true
+  },
+  "V2 convergence": {
+   "value": 0.5751241010660824,
+   "limit": 2,
+   "passed": true
+  },
+  "V3 against radial": {
+   "value": 0.036551679763441314,
+   "limit": 0.5,
+   "passed": true
+  }
+ },
+ "predicted": {
+  "plain": {
+   "charge_h": null,
+   "discharge_h": 6.820180487874177,
+   "closure": -9.730104858830957e-13,
+   "reduction_pct": 0.0
+  },
+  "10 annular": {
+   "charge_h": 2.067290080788597,
+   "discharge_h": 3.200799326960889,
+   "closure": 4.130031950517887e-12,
+   "reduction_pct": 53.06870056222566
+  },
+  "20 annular": {
+   "charge_h": 1.6424039677668705,
+   "discharge_h": 2.6648282334757303,
+   "closure": 9.79762218861222e-12,
+   "reduction_pct": 60.92730627563866
+  },
+  "4 radial": {
+   "charge_h": 3.76358332963142,
+   "discharge_h": 4.028691021081565,
+   "closure": 1.4623937123262114e-11,
+   "reduction_pct": 40.92984741028031
+  },
+  "8 radial": {
+   "charge_h": 2.252663097141637,
+   "discharge_h": 3.0345901602264282,
+   "closure": -5.4018539380357124e-12,
+   "reduction_pct": 55.50572062393766
+  }
+ },
+ "measured": {
+  "plain": {
+   "charge_h": 11.86,
+   "discharge_h": 17.58,
+   "reduction_pct": 0.0
+  },
+  "10 annular": {
+   "charge_h": 6.81,
+   "discharge_h": 6.61,
+   "reduction_pct": 62.400455062571105
+  },
+  "20 annular": {
+   "charge_h": 5.19,
+   "discharge_h": 5.58,
+   "reduction_pct": 68.25938566552901
+  },
+  "4 radial": {
+   "charge_h": 4.86,
+   "discharge_h": 5.42,
+   "reduction_pct": 69.16951080773606
+  },
+  "8 radial": {
+   "charge_h": 4.3,
+   "discharge_h": 3.78,
+   "reduction_pct": 78.49829351535837
+  }
+ },
+ "error": {
+  "plain": {
+   "charge_pct": null,
+   "discharge_pct": -61.204889147473395,
+   "reduction_points": 0.0
+  },
+  "10 annular": {
+   "charge_pct": -69.64331746272251,
+   "discharge_pct": -51.5764095769911,
+   "reduction_points": -9.331754500345447
+  },
+  "20 annular": {
+   "charge_pct": -68.35445148811425,
+   "discharge_pct": -52.24322162229874,
+   "reduction_points": -7.332079389890353
+  },
+  "4 radial": {
+   "charge_pct": -22.560013793592184,
+   "discharge_pct": -25.669907360118728,
+   "reduction_points": -28.23966339745575
+  },
+  "8 radial": {
+   "charge_pct": -47.61248611298519,
+   "discharge_pct": -19.719837031046872,
+   "reduction_points": -22.992572891420707
+  }
+ },
+ "plain_band": {
+  "k 0.24": {
+   "charge_h": null,
+   "discharge_h": 7.2921608698796465
+  },
+  "k 0.33": {
+   "charge_h": null,
+   "discharge_h": 6.347458000922877
+  }
+ },
+ "contact_resistance": {
+  "plain": {
+   "charge_h": null,
+   "discharge_h": 6.852366942577581,
+   "closure": -1.5916972440651437e-12,
+   "reduction_pct": 0.0
+  },
+  "10 annular": {
+   "charge_h": 2.750184539913568,
+   "discharge_h": 3.4260987037723205,
+   "closure": 3.799614014537114e-12,
+   "reduction_pct": 50.001237054541605
+  },
+  "20 annular": {
+   "charge_h": 2.1190285844568297,
+   "discharge_h": 2.8566133881217097,
+   "closure": 1.2698701811800664e-11,
+   "reduction_pct": 58.3120195976083
+  },
+  "4 radial": {
+   "charge_h": 4.437390931084732,
+   "discharge_h": 4.195752237109926,
+   "closure": 1.5705883018316533e-11,
+   "reduction_pct": 38.769300122569696
+  },
+  "8 radial": {
+   "charge_h": 2.699510486128395,
+   "discharge_h": 3.1915398602401375,
+   "closure": -4.837522178711992e-12,
+   "reduction_pct": 53.42427095651696
+  }
+ },
+ "bare_ends": {
+  "plain": {
+   "charge_h": null,
+   "discharge_h": 4.626244231294643,
+   "closure": -9.161641557379121e-14,
+   "reduction_pct": 0.0
+  },
+  "10 annular": {
+   "charge_h": 2.4711686281433285,
+   "discharge_h": 2.90841412660003,
+   "closure": -1.282549859087161e-11,
+   "reduction_pct": 37.13228309638728
+  },
+  "20 annular": {
+   "charge_h": 1.8755140575812261,
+   "discharge_h": 2.4635937569426645,
+   "closure": 1.3467172599010831e-12,
+   "reduction_pct": 46.747434122101374
+  },
+  "4 radial": {
+   "charge_h": 6.825561043519655,
+   "discharge_h": 3.5763752704436027,
+   "closure": 4.874272330347118e-14,
+   "reduction_pct": 22.69376427965276
+  },
+  "8 radial": {
+   "charge_h": 2.757310364271721,
+   "discharge_h": 2.7693292093196478,
+   "closure": -1.2083468643320278e-11,
+   "reduction_pct": 40.13871575161828
+  }
+ },
+ "diagnostic": {
+  "k": 0.19000000000000006,
+  "loss_multiplier": 0.0,
+  "diffusivity_m2_s": 1.544558479829286e-07,
+  "all_cases": {
+   "plain": {
+    "charge_h": 12.096646494432441,
+    "discharge_h": 16.5770292682635,
+    "closure": 1.5227434734582127e-13,
+    "reduction_pct": 0.0
+   },
+   "10 annular": {
+    "charge_h": 2.402461522943312,
+    "discharge_h": 5.272237651360474,
+    "closure": -5.19876220289749e-12,
+    "reduction_pct": 68.19552185110693
+   },
+   "20 annular": {
+    "charge_h": 1.9590569290115611,
+    "discharge_h": 4.299296756324762,
+    "closure": 1.023019943539294e-11,
+    "reduction_pct": 74.06473327186731
+   },
+   "4 radial": {
+    "charge_h": 4.149754496154359,
+    "discharge_h": 7.2040055602499,
+    "closure": -1.5258076219666205e-11,
+    "reduction_pct": 56.54224020680309
+   },
+   "8 radial": {
+    "charge_h": 2.678058985460728,
+    "discharge_h": 5.114340666435079,
+    "closure": 5.4206053068733236e-12,
+    "reduction_pct": 69.14802656332148
+   }
+  },
+  "with_contact_resistance": {
+   "plain": {
+    "charge_h": 12.206734578863676,
+    "discharge_h": 16.699858078628584,
+    "closure": 1.6310550490989145e-13,
+    "reduction_pct": 0.0
+   },
+   "10 annular": {
+    "charge_h": 3.0387736993610317,
+    "discharge_h": 5.697425229821572,
+    "closure": -9.393991722366807e-12,
+    "reduction_pct": 65.88339132586538
+   },
+   "20 annular": {
+    "charge_h": 2.4469587627690816,
+    "discharge_h": 4.6309553073941805,
+    "closure": 1.3541175424655069e-11,
+    "reduction_pct": 72.26949303646728
+   },
+   "4 radial": {
+    "charge_h": 4.607103278414179,
+    "discharge_h": 7.527485486393914,
+    "closure": -1.446227743484067e-11,
+    "reduction_pct": 54.92485354694654
+   },
+   "8 radial": {
+    "charge_h": 3.0820478470936976,
+    "discharge_h": 5.393675430062725,
+    "closure": 4.914144370859703e-12,
+    "reduction_pct": 67.70226785959812
+   }
+  }
+ },
+ "verification": {
+  "plain": {
+   "cells": -0.008959348953252455,
+   "step": -0.0970145806553635
+  },
+  "20 annular": {
+   "cells": -0.5014996834428964,
+   "step": -0.3005596020625667
+  },
+  "8 radial": {
+   "cells": -0.5751241010660824,
+   "step": -0.33294695920157436
+  },
+  "t50_vs_radial_pct": 0.036551679763441314
+ },
+ "film": {
+  "charge": 2055.8102650394712,
+  "discharge": 495.61984761117975
+ },
+ "U": {
+  "side": 1.1,
+  "end": 1.0898512721760152,
+  "end_bare": 5.212620027434842
+ }
+}

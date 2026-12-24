@@ -19,6 +19,10 @@ RECORDED_FAILURES = {
     "test_S_stability_sweep_order3[100-10.0-10.0]": "Gate 3b S: 8.6 % overshoot",
     "test_G8[A3 oil Nusselt]": "Gate 8 A3: up to 54 % above the published CFD",
     "test_G8[A4 pressure drop]": "Gate 8 A4: 55 to 190 % above the published CFD",
+    "test_G9[M1 plain discharge]": "Gate 9 M1: predicted 6.8 h, measured 17.6 h",
+    "test_G9[M2 plain charge]": "Gate 9 M2: with the assumed losses the model never reaches 57 C",
+    "test_G9[M3 ranking]": "Gate 9 M3: annular and radial fins ranked the wrong way round",
+    "test_G9[M4 reduction by fins]": "Gate 9 M4: radial fins under-predicted by 23 to 28 points",
 }
 
 

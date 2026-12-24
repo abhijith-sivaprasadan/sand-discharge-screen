@@ -24,7 +24,7 @@ Reference: T. Nagentra Ramachandran, MSc thesis, Lund University, June 2026 (ISR
 The buried length matters: with 6.1 m air is 14 to 16 % low, with 7.3 m oil is up to 22 % high and would fail B2. The published oil figures also disagree with each other by about 15 % (outlet curve against mean sand temperature), so this is as close as the reference allows.
 
 ## Where the pipe side disagrees
-- **Oil Nusselt number.** Within 17 % for 16 of 23 rows and all rows up to Re 2814. The misses are the 12 and 16 mm pipes at Re 4221 and 5629. Our correlations treat the straights as turbulent there; the CFD stays closer to laminar.
+- **Oil Nusselt number.** Within 25 % for 18 of 23 rows, and within 18 % for every row up to Re 2814. The five misses are the 12 mm pipe at Re 4221 and 5629 and the two-layer 16 mm pipe at Re 5629. Our correlations treat the straights as turbulent there; the CFD stays closer to laminar.
 - **Pressure drop.** Our values are 55 to 190 % higher everywhere. The published laminar values are close to straight-pipe friction (64/Re) alone, and 1 bar air is below smooth straight-pipe friction. Bends should add to that, so we would measure this before sizing a fan. We cannot say from this comparison which is right.
 - **Neither affects the conclusion below.** Halving the film coefficient lowers the heat delivered in 1900 s by 3 %; doubling it adds 1.5 %. Doubling the sand conductivity adds 49 %.
 
