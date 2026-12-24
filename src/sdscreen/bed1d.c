@@ -45,6 +45,7 @@ int bed1d_run(const double *p, const double *cf, const double *tg, int nsteps,
     const double cpm = p[6], keff = p[7], hm = p[8], Uw = p[9], tw = p[10];
     const double dt = p[11], Tamb = p[12], T0 = p[13];
     const int cflag = (int)p[14];
+    const int order = (int)p[21];
     const double dz = H / N, as = 6.0 * (1.0 - eps) / dp;
     const double Lv = Uw * 4.0 / D;
     const double Cst = RHO_ST * C_ST * 4.0 * tw / D; /* steel wall lumped, J/m3K of bed */
@@ -52,13 +53,18 @@ int bed1d_run(const double *p, const double *cf, const double *tg, int nsteps,
     double *Bb = malloc(sizeof(double) * 4 * N), *Rr = malloc(sizeof(double) * 2 * N);
     double *Gm = malloc(sizeof(double) * 4 * N); /* modified C blocks */
     double *Hh = malloc(sizeof(double) * 2 * N);
-    if (!Tg || !Ts || !Bb || !Rr || !Gm || !Hh) return 1;
-    for (int i = 0; i < N; ++i) { Tg[i] = T0; Ts[i] = T0; }
+    double *Tgp = malloc(sizeof(double) * N), *Tsp = malloc(sizeof(double) * N); /* previous step (BDF2) */
+    double *Tgx = malloc(sizeof(double) * N);                                   /* extrapolated gas state */
+    if (!Tg || !Ts || !Bb || !Rr || !Gm || !Hh || !Tgp || !Tsp || !Tgx) return 1;
+    for (int i = 0; i < N; ++i) { Tg[i] = T0; Ts[i] = T0; Tgp[i] = T0; Tsp[i] = T0; }
     double Ein = 0, Eout = 0, Estore0 = 0, Eloss = 0;
     /* stored energy is tracked incrementally (an absolute reference is meaningless with variable cp) */
     for (int n = 0; n < nsteps; ++n) {
         const double Tn = Tin[n], g = G[n];
         double Estep_store = 0.0;
+        const int bdf2 = (order == 2 && n >= 1);
+        const double a1 = bdf2 ? 1.5 : 1.0;
+        if (order == 2) for (int i = 0; i < N; ++i) Tgx[i] = bdf2 ? 2.0 * Tg[i] - Tgp[i] : Tg[i];
         /* assemble */
         for (int i = 0; i < N; ++i) {
             double Tf = 0.5 * (Tg[i] + Ts[i]);
@@ -85,13 +91,23 @@ int bed1d_run(const double *p, const double *cf, const double *tg, int nsteps,
             double kd = keff / (dz * dz);
             Hh[2 * i] = Cg; Hh[2 * i + 1] = Cs; /* remember capacities for energy accounting */
             /* block B (row-major 2x2) */
-            Bb[4 * i + 0] = Cg / dt + a_up + Hv;
+            Bb[4 * i + 0] = a1 * Cg / dt + a_up + Hv;
             Bb[4 * i + 1] = -Hv;
             Bb[4 * i + 2] = -Hv;
             double nb = (i == 0 || i == N - 1) ? 1.0 : 2.0;
-            Bb[4 * i + 3] = Cs / dt + nb * kd + Hv + Lv;
-            Rr[2 * i + 0] = Cg / dt * Tg[i] + ((i == 0) ? a_up * Tn : 0.0);
-            Rr[2 * i + 1] = Cs / dt * Ts[i] + Lv * Tamb;
+            Bb[4 * i + 3] = a1 * Cs / dt + nb * kd + Hv + Lv;
+            if (bdf2) {
+                Rr[2 * i + 0] = Cg / dt * (2.0 * Tg[i] - 0.5 * Tgp[i]) + ((i == 0) ? a_up * Tn : 0.0);
+                Rr[2 * i + 1] = Cs / dt * (2.0 * Ts[i] - 0.5 * Tsp[i]) + Lv * Tamb;
+            } else {
+                Rr[2 * i + 0] = Cg / dt * Tg[i] + ((i == 0) ? a_up * Tn : 0.0);
+                Rr[2 * i + 1] = Cs / dt * Ts[i] + Lv * Tamb;
+            }
+            if (order == 2) { /* Fromm deferred correction on faces i+1/2 and i-1/2, interior faces only */
+                double dR = (i >= 1 && i <= N - 2) ? 0.25 * (Tgx[i + 1] - Tgx[i - 1]) : 0.0;
+                double dL = (i >= 2) ? 0.25 * (Tgx[i] - Tgx[i - 2]) : 0.0;
+                Rr[2 * i + 0] -= a_up * (dR - dL);
+            }
             /* store a_up and kd for lower/upper blocks via Gm (reused): */
             Gm[4 * i + 0] = a_up; Gm[4 * i + 1] = kd; Gm[4 * i + 2] = 0; Gm[4 * i + 3] = 0;
         }
@@ -124,6 +140,7 @@ int bed1d_run(const double *p, const double *cf, const double *tg, int nsteps,
             double xg = (b11 * r0 - b01 * r1) / det;
             double xs = (-b10 * r0 + b00 * r1) / det;
             /* energy accounting uses old values still in Tg/Ts of cell i: */
+            Tgp[i] = Tg[i]; Tsp[i] = Ts[i];
             Estep_store += Hh[2 * i] * (xg - Tg[i]) * dz + Hh[2 * i + 1] * (xs - Ts[i]) * dz;
             Eloss += Lv * (xs - Tamb) * dz * dt;
             Tg[i] = xg; Ts[i] = xs;
@@ -145,6 +162,6 @@ int bed1d_run(const double *p, const double *cf, const double *tg, int nsteps,
     }
     diag[0] = Ein; diag[1] = Eout; diag[2] = Estore0; diag[3] = Eloss;
     for (int i = 0; i < N; ++i) { Tg_final[i] = Tg[i]; Ts_final[i] = Ts[i]; }
-    free(Tg); free(Ts); free(Bb); free(Rr); free(Gm); free(Hh);
+    free(Tg); free(Ts); free(Bb); free(Rr); free(Gm); free(Hh); free(Tgp); free(Tsp); free(Tgx);
     return 0;
 }

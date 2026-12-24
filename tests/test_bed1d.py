@@ -94,3 +94,41 @@ def test_E_qa_range_rule():
     assert rng[50] and f[48:53].all()
     f2, rng2, _ = dlr.flag_channel(x, "TR200")
     assert not rng2[50]  # 560 C is inside the TR200 range (to 650 C)
+
+
+# ---- Gate 3a (gates/GATE3A_SPEC.md): second-order option ------------------------------------
+def _analytic_error_o2(N, dt, factor):
+    b, G = _const_bed(N, dt, factor)
+    from dataclasses import replace
+    b = replace(b, order=2)
+    ntu, rate, shift = _ntu_tau(b, G)
+    t_end = (ntu + 8 * np.sqrt(ntu) + 40) / rate
+    n = int(t_end / dt)
+    t = (np.arange(n) + 1) * dt
+    T0, Tin = 300.0, 400.0
+    r = bed1d.simulate(b, np.full(n, Tin), np.full(n, G), T0, T0, heights_m=(b.H * (1 - 0.5 / N),))
+    num = (r["Tg"][:, 0] - T0) / (Tin - T0)
+    ana = bed1d.anzelius_schumann_outlet(ntu, rate * (t - shift))
+    return float(np.sqrt(np.mean((num - ana) ** 2)))
+
+
+@pytest.mark.parametrize("factor", [1 / 3, 1.0, 3.0])
+def test_D2_second_order(factor):
+    e1 = _analytic_error_o2(200, 5.0, factor)
+    e2 = _analytic_error_o2(400, 2.5, factor)
+    print(f"order2 NTUx{factor:.2f}: e(200,5)={e1:.5f} e(400,2.5)={e2:.5f} ratio={e1 / e2:.2f}")
+    assert e1 <= 0.02   # D2a
+    assert e2 <= 0.02   # D2b
+    assert e1 / e2 >= 2.0  # D2c
+
+
+def test_E2_c_core_matches_python_reference_order2():
+    from dataclasses import replace
+    b = replace(Bed(N=24, dt=10.0, H=0.1, U_w=4.0, t_w=0.004, k_eff=1.2), order=2)
+    n = 60
+    Tin = 300.0 + 150.0 * (1 - np.exp(-np.arange(n) / 15.0))
+    G = np.linspace(0.35, 0.40, n)
+    c = bed1d.simulate(b, Tin, G, 295.0, 293.0, heights_m=(0.02, 0.05, 0.09))
+    p = bed1d.simulate_py(b, Tin, G, 295.0, 293.0, heights_m=(0.02, 0.05, 0.09))
+    assert np.max(np.abs(c["Tg"] - p["Tg"])) < 1e-9
+    assert np.max(np.abs(c["Ts"] - p["Ts"])) < 1e-9

@@ -22,3 +22,5 @@ core of this bed is close to adiabatic while the pre-registered nominal lateral 
 therefore misses the data (criterion A) and the first-order scheme misses the analytic benchmark (criterion D).
 A pre-registered calibrated variant (fit on runs 1-2, tested on 3-9) lands both fitted parameters on their bounds
 and is reported as calibrated, not validation.  Data are not redistributed: set SDS_DLR_DIR (see data/DLR_MANIFEST.sha256).
+
+| Gate 3a (second-order numerics, D only) | FAILED as pre-registered: second order and <1% at N=200 where stable, but unstable at N=400/dt=2.5 s, NTU/3 (docs/GATE3A_RESULT.md) |

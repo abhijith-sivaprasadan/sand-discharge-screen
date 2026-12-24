@@ -60,6 +60,7 @@ class Bed:
     mu_c: float = 3.0e-5
     rho_g_c: float = 0.5
     h_fixed: float = 0.0  # W/m3K volumetric if > 0 (tests)
+    order: int = 1  # 1: upwind + backward Euler (Gate 2); 2: BDF2 + Fromm deferred correction (Gate 3a)
 
     @property
     def area(self) -> float:
@@ -72,7 +73,7 @@ class Bed:
 def _pvec(b: Bed, Tamb: float, T0: float) -> np.ndarray:
     return np.array([b.N, b.H, b.D, b.eps, b.dp, b.rho_p, b.cp_mult, b.k_eff, b.h_mult, b.U_w,
                      b.t_w, b.dt, Tamb, T0, 1.0 if b.const else 0.0, b.cpg_c, b.cps_c, b.h_fixed,
-                     b.rho_g_c, b.kg_c, b.mu_c], float)
+                     b.rho_g_c, b.kg_c, b.mu_c, float(b.order)], float)
 
 
 def _cf():
@@ -125,8 +126,12 @@ def simulate_py(b: Bed, Tin_K, G, T0_K, Tamb_K, heights_m=(0.025, 0.048, 0.075, 
     Ts = np.full(N, float(T0_K))
     pr = probe_cells(b, heights_m)
     outg, outs = [], []
+    Tgp, Tsp = Tg.copy(), Ts.copy()
     for n in range(len(Tin_K)):
         g = float(G[n])
+        bdf2 = b.order == 2 and n >= 1
+        a1 = 1.5 if bdf2 else 1.0
+        Tgx = 2.0 * Tg - Tgp if bdf2 else Tg.copy()
         Tf = 0.5 * (Tg + Ts)
         if b.const:
             cpg = np.full(N, b.cpg_c); kg = np.full(N, b.kg_c); mu = np.full(N, b.mu_c)
@@ -146,20 +151,25 @@ def simulate_py(b: Bed, Tin_K, G, T0_K, Tamb_K, heights_m=(0.025, 0.048, 0.075, 
         M = np.zeros((2 * N, 2 * N)); r = np.zeros(2 * N)
         for i in range(N):
             ig, is_ = 2 * i, 2 * i + 1
-            M[ig, ig] = Cg[i] / b.dt + a_up[i] + Hv[i]; M[ig, is_] = -Hv[i]
-            r[ig] = Cg[i] / b.dt * Tg[i]
+            M[ig, ig] = a1 * Cg[i] / b.dt + a_up[i] + Hv[i]; M[ig, is_] = -Hv[i]
+            r[ig] = Cg[i] / b.dt * ((2.0 * Tg[i] - 0.5 * Tgp[i]) if bdf2 else Tg[i])
+            if b.order == 2:
+                dR = 0.25 * (Tgx[i + 1] - Tgx[i - 1]) if 1 <= i <= N - 2 else 0.0
+                dL = 0.25 * (Tgx[i] - Tgx[i - 2]) if i >= 2 else 0.0
+                r[ig] -= a_up[i] * (dR - dL)
             if i == 0:
                 r[ig] += a_up[i] * Tin_K[n]
             else:
                 M[ig, 2 * (i - 1)] = -a_up[i]
             nb = 1.0 if i in (0, N - 1) else 2.0
-            M[is_, is_] = Cs[i] / b.dt + nb * kd + Hv[i] + Lv; M[is_, ig] = -Hv[i]
-            r[is_] = Cs[i] / b.dt * Ts[i] + Lv * Tamb_K
+            M[is_, is_] = a1 * Cs[i] / b.dt + nb * kd + Hv[i] + Lv; M[is_, ig] = -Hv[i]
+            r[is_] = Cs[i] / b.dt * ((2.0 * Ts[i] - 0.5 * Tsp[i]) if bdf2 else Ts[i]) + Lv * Tamb_K
             if i > 0:
                 M[is_, 2 * (i - 1) + 1] = -kd
             if i < N - 1:
                 M[is_, 2 * (i + 1) + 1] = -kd
         x = np.linalg.solve(M, r)
+        Tgp, Tsp = Tg, Ts
         Tg, Ts = x[0::2].copy(), x[1::2].copy()
         outg.append(Tg[pr]); outs.append(Ts[pr])
     return {"Tg": np.array(outg), "Ts": np.array(outs), "Tg_final": Tg, "Ts_final": Ts}
