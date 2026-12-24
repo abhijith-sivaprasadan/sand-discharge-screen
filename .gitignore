@@ -1,0 +1,4 @@
+data/dlr_raw/
+__pycache__/
+.pytest_cache/
+*.so

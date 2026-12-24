@@ -1,0 +1,410 @@
+{
+ "1_LowFlowTest1": {
+  "rows": 20235,
+  "duration_min": 337.2348,
+  "median_dt_s": 1.0000001999999597,
+  "events_min": {
+   "t_on": 1.2348,
+   "t_off": 211.2183167,
+   "t_end": 337.2348
+  },
+  "flow_heating_median_Nm3h": 37.99713184,
+  "flow_cooling_median_Nm3h": 15.00677615,
+  "flagged_channels": {},
+  "core_levels": {
+   "1": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "2": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "3": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "4": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   }
+  }
+ },
+ "2_LowFlowTest2": {
+  "rows": 20514,
+  "duration_min": 341.88385,
+  "median_dt_s": 1.0000002000001729,
+  "events_min": {
+   "t_on": 1.250783333,
+   "t_off": 211.2338333,
+   "t_end": 341.88385
+  },
+  "flow_heating_median_Nm3h": 37.99713184,
+  "flow_cooling_median_Nm3h": 15.00677615,
+  "flagged_channels": {},
+  "core_levels": {
+   "1": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "2": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "3": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "4": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   }
+  }
+ },
+ "3_LowFlowTest3": {
+  "rows": 24091,
+  "duration_min": 401.5011333,
+  "median_dt_s": 1.000000200000386,
+  "events_min": {
+   "t_on": 1.251316667,
+   "t_off": 211.2344833,
+   "t_end": 401.5011333
+  },
+  "flow_heating_median_Nm3h": 38.00589174,
+  "flow_cooling_median_Nm3h": 15.00677615,
+  "flagged_channels": {},
+  "core_levels": {
+   "1": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "2": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "3": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "4": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   }
+  }
+ },
+ "4_LowFlowTest4": {
+  "rows": 14766,
+  "duration_min": 246.0936167,
+  "median_dt_s": 1.0000001999999597,
+  "events_min": {
+   "t_on": 2.410133333,
+   "t_off": 85.09363333,
+   "t_end": 246.0936167
+  },
+  "flow_heating_median_Nm3h": 37.99713184,
+  "flow_cooling_median_Nm3h": 15.00677615,
+  "flagged_channels": {
+   "TR402-337d": {
+    "flagged_frac": 0.0006772314777190844,
+    "n_range": 1,
+    "n_spike": 2,
+    "max_abs_value": 583.5932465
+   },
+   "TR402-000e": {
+    "flagged_frac": 0.0006772314777190844,
+    "n_range": 0,
+    "n_spike": 2,
+    "max_abs_value": 534.2890054
+   },
+   "TR403-153a": {
+    "flagged_frac": 0.0006772314777190844,
+    "n_range": 1,
+    "n_spike": 2,
+    "max_abs_value": 611.5983442
+   },
+   "TR403-198b": {
+    "flagged_frac": 0.0006772314777190844,
+    "n_range": 1,
+    "n_spike": 2,
+    "max_abs_value": 610.5421682
+   },
+   "TR403-243c": {
+    "flagged_frac": 0.0006772314777190844,
+    "n_range": 1,
+    "n_spike": 2,
+    "max_abs_value": 602.3624004
+   },
+   "TR403-265d": {
+    "flagged_frac": 0.0006772314777190844,
+    "n_range": 1,
+    "n_spike": 2,
+    "max_abs_value": 571.7708497
+   },
+   "TR403-288e": {
+    "flagged_frac": 0.0006772314777190844,
+    "n_range": 0,
+    "n_spike": 2,
+    "max_abs_value": 532.4676876
+   }
+  },
+  "core_levels": {
+   "1": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "2": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "3": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "4": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   }
+  }
+ },
+ "5_LowFlowTest_D50": {
+  "rows": 16243,
+  "duration_min": 270.7206333,
+  "median_dt_s": 1.000000200000386,
+  "events_min": {
+   "t_on": 3.503916667,
+   "t_off": 85.78755,
+   "t_end": 270.7206333
+  },
+  "flow_heating_median_Nm3h": 37.99713184,
+  "flow_cooling_median_Nm3h": 15.00677615,
+  "flagged_channels": {},
+  "core_levels": {
+   "1": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "2": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "3": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "4": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   }
+  }
+ },
+ "6_HighFlowTest1": {
+  "rows": 11069,
+  "duration_min": 184.4711833,
+  "median_dt_s": 1.0000001999999597,
+  "events_min": {
+   "t_on": 5.004566667,
+   "t_off": 86.97106667,
+   "t_end": 184.4711833
+  },
+  "flow_heating_median_Nm3h": 37.99713184,
+  "flow_cooling_median_Nm3h": 38.00589174,
+  "flagged_channels": {},
+  "core_levels": {
+   "1": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "2": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "3": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "4": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   }
+  }
+ },
+ "7_HighFlowTest2": {
+  "rows": 15935,
+  "duration_min": 265.5819833,
+  "median_dt_s": 1.0000002000000663,
+  "events_min": {
+   "t_on": 1.915483333,
+   "t_off": 88.19863333,
+   "t_end": 265.5819833
+  },
+  "flow_heating_median_Nm3h": 37.99713184,
+  "flow_cooling_median_Nm3h": 38.00589174,
+  "flagged_channels": {
+   "TR402-337d": {
+    "flagged_frac": 0.029620332601192345,
+    "n_range": 407,
+    "n_spike": 29,
+    "max_abs_value": 1841.621059
+   },
+   "TR402-000e": {
+    "flagged_frac": 0.029620332601192345,
+    "n_range": 407,
+    "n_spike": 29,
+    "max_abs_value": 1759.252717
+   },
+   "TR403-153a": {
+    "flagged_frac": 0.029620332601192345,
+    "n_range": 407,
+    "n_spike": 29,
+    "max_abs_value": 1876.134082
+   },
+   "TR403-198b": {
+    "flagged_frac": 0.029620332601192345,
+    "n_range": 407,
+    "n_spike": 29,
+    "max_abs_value": 1874.661339
+   },
+   "TR403-243c": {
+    "flagged_frac": 0.029620332601192345,
+    "n_range": 407,
+    "n_spike": 29,
+    "max_abs_value": 1863.548973
+   },
+   "TR403-265d": {
+    "flagged_frac": 0.029620332601192345,
+    "n_range": 407,
+    "n_spike": 29,
+    "max_abs_value": 1821.751994
+   },
+   "TR403-288e": {
+    "flagged_frac": 0.029620332601192345,
+    "n_range": 407,
+    "n_spike": 29,
+    "max_abs_value": 1759.936141
+   }
+  },
+  "core_levels": {
+   "1": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "2": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "3": {
+    "core_valid_frac": 0.9793233082706767,
+    "min_channels_core": 0
+   },
+   "4": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   }
+  }
+ },
+ "8_HighFlowTest3": {
+  "rows": 9076,
+  "duration_min": 151.25955,
+  "median_dt_s": 1.0000001999999597,
+  "events_min": {
+   "t_on": 1.7262,
+   "t_off": 83.65938333,
+   "t_end": 151.25955
+  },
+  "flow_heating_median_Nm3h": 37.99713184,
+  "flow_cooling_median_Nm3h": 38.00589174,
+  "flagged_channels": {
+   "TR402-337d": {
+    "flagged_frac": 0.008373732921992068,
+    "n_range": 51,
+    "n_spike": 29,
+    "max_abs_value": 1840.181421
+   },
+   "TR402-000e": {
+    "flagged_frac": 0.008373732921992068,
+    "n_range": 51,
+    "n_spike": 29,
+    "max_abs_value": 1769.957964
+   },
+   "TR403-153a": {
+    "flagged_frac": 0.008373732921992068,
+    "n_range": 51,
+    "n_spike": 29,
+    "max_abs_value": 1873.86892
+   },
+   "TR403-198b": {
+    "flagged_frac": 0.008373732921992068,
+    "n_range": 51,
+    "n_spike": 29,
+    "max_abs_value": 1872.79416
+   },
+   "TR403-243c": {
+    "flagged_frac": 0.008373732921992068,
+    "n_range": 51,
+    "n_spike": 29,
+    "max_abs_value": 1862.42537
+   },
+   "TR403-265d": {
+    "flagged_frac": 0.008373732921992068,
+    "n_range": 51,
+    "n_spike": 29,
+    "max_abs_value": 1821.751994
+   },
+   "TR403-288e": {
+    "flagged_frac": 0.008373732921992068,
+    "n_range": 51,
+    "n_spike": 29,
+    "max_abs_value": 1769.640525
+   }
+  },
+  "core_levels": {
+   "1": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "2": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "3": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "4": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   }
+  }
+ },
+ "9_HighFlowTest_D50": {
+  "rows": 14058,
+  "duration_min": 234.2866167,
+  "median_dt_s": 1.0000001999999597,
+  "events_min": {
+   "t_on": 63.45336667,
+   "t_off": 140.3031167,
+   "t_end": 234.2866167
+  },
+  "flow_heating_median_Nm3h": 37.99713184,
+  "flow_cooling_median_Nm3h": 38.00589174,
+  "flagged_channels": {},
+  "core_levels": {
+   "1": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "2": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "3": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   },
+   "4": {
+    "core_valid_frac": 1.0,
+    "min_channels_core": 3
+   }
+  }
+ }
+}
