@@ -14,18 +14,21 @@ Raw: results/gate4_tests.txt, results/gate4_band.json. Generic geometry (r_i 20 
 ## Band result (reported, not pass/fail)
 Time to deliver 50 % of the stored heat, hours:
 
-| k [W/mK] | R_c = 0 | R_c = 6.8e-4 m2K/W | Fo50 (R_c = 0) | contact Biot |
+| k [W/mK] | R_c = 0 | R_c = 6.8e-4 m2K/W (unsourced placeholder) | Fo50 (R_c = 0) | contact Biot |
 |---|---|---|---|---|
 | 0.25 (low, Chung ceramic bed) | 5.20 | 5.25 | 0.487 | 0.002 |
 | 0.50 (high end of Chung range) | 2.60 | 2.65 | 0.487 | 0.004 |
-| 1.40 (carried NREL value, unverified) | 0.93 | 0.98 | 0.487 | 0.012 |
+| 1.40 (unsourced illustrative value; could not be verified on Day 5) | 0.93 | 0.98 | 0.487 | 0.012 |
 
-- Discharge time is inversely proportional to k (Fo50 is constant at 0.487): the whole carried conductivity band maps one-to-one onto discharge time. Low versus high end of the band: 5.6x longer (R_c = 0), 5.4x (R_c = 6.8e-4).
+- Discharge time is inversely proportional to k (Fo50 is constant at 0.487). The sourced range (0.25-0.50 W/mK, ceramic particle beds) gives a 2x spread in t50. The 5.6x spread (R_c = 0; 5.4x with R_c) appears only if the unsourced 1.40 W/mK is admitted, so treat it as an illustration of sensitivity, not a literature range.
 - The carried wall contact resistance changes t50 by 1-5 %, so for this geometry conductivity, not contact resistance, is the first-order uncertainty.
 - rho c does not change the Fourier-number result; it only scales the time axis.
 
 ## Claim boundaries
-May say: for a generic radial unit cell the conduction-limited 50 % discharge time scales as 1/k, so a literature k spread of about 5.6x gives a spread of the same size in discharge time; the solver is verified against analytic limits. May not say: anything about a specific sand, a specific vendor design, or measured values. The 0.25-0.50 W/mK range is for ceramic particle beds (Chung et al., arXiv 2105.02366), the 1.40 and 6.8e-4 values are carried and not re-verified, Maskalunas is not used. No dependence of k on temperature is modelled.
+May say: for a generic radial unit cell the conduction-limited 50 % discharge time scales as 1/k, so a 2x spread in conductivity (0.25-0.50 W/mK, the range measured for ceramic particle beds by Chung et al., arXiv 2105.02366) gives a 2x spread in discharge time; the solver is verified against analytic limits. May not say: anything about a specific sand, a specific vendor design, or measured values; that 1.40 W/mK or 6.8e-4 m2K/W are literature values (Day 5: neither could be traced to a source, so both are placeholders); anything about the Maskalunas fit (not found, not used). Near-wall resistance as an effective air gap is described by Adapa et al. (arXiv 2403.19892, abstract only read), which would be the place to look for a sourced value. No dependence of k on temperature is modelled.
 
 ## Next
 Process-circuit sizing (gas-side pressure drop, effectiveness-NTU, steam duty) and standby/insulation loss, each pre-registered; re-verify the carried values before they appear in any claim.
+
+## Day 5 re-verification note
+Searched again for sources of 1.40 W/mK and 6.8e-4 m2K/W: none found. Candidates not read in full: Tetteh et al., J. Energy Storage 86 (2024) 111350 (sand-bed conductivity; abstract only seen) and Adapa et al., arXiv 2403.19892 (near-wall resistance of particle beds; abstract only seen). Until read, both values remain placeholders.
