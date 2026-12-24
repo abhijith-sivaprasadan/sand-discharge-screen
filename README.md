@@ -31,7 +31,7 @@ Pre-registered gates: each gate's specification was committed before its code or
 - The PED file screens thresholds only; it assigns no category and says nothing about compliance.
 
 ## Running
-`pip install numpy scipy scikit-fem CoolProp pytest`, the C core compiles itself with gcc on first import, then `python -m pytest tests/`. Gate 2 data are not redistributed: set `SDS_DLR_DIR` to the downloaded dataset (hashes in `data/DLR_MANIFEST.sha256`). Several tests (the original first-order Gate 2 accuracy cases) fail by design, because they record the pre-registered failures.
+`pip install numpy scipy pandas scikit-fem CoolProp pytest`, the C core compiles itself with gcc on first import, then `python -m pytest tests/`. Gate 2 data are not redistributed: set `SDS_DLR_DIR` to the downloaded dataset (hashes in `data/DLR_MANIFEST.sha256`). Several tests (the original first-order Gate 2 accuracy cases) fail by design, because they record the pre-registered failures.
 
 ## Authorship
 I set the research questions, verification gates and claim boundaries and carried out the analysis; AI tools assisted with parts of the coding and with checking the implementation.

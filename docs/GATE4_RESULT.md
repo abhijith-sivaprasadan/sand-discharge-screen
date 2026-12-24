@@ -32,3 +32,6 @@ Process-circuit sizing (gas-side pressure drop, effectiveness-NTU, steam duty) a
 
 ## Day 5 re-verification note
 Searched again for sources of 1.40 W/mK and 6.8e-4 m2K/W: none found. Candidates not read in full: Tetteh et al., J. Energy Storage 86 (2024) 111350 (sand-bed conductivity; abstract only seen) and Adapa et al., arXiv 2403.19892 (near-wall resistance of particle beds; abstract only seen). Until read, both values remain placeholders.
+
+## Correction after external review (24 Dec)
+The closure value returned by `radial.simulate` ignored heat leaving through the outer face when `outer="dirichlet"`. It is now included (`E_outer`), with a new test V3b (closure 6.6e-6 J/m on 1.36e7 J/m, outer flux -6.98e6 J/m). The adiabatic V3 result and every reported Gate 4 and Gate 6 number are unchanged, because those runs use the adiabatic boundary. The install line in the README now includes pandas.

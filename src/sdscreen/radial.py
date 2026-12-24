@@ -25,7 +25,7 @@ def simulate(k, Rc=0.0, N=400, dt=None, r_i=0.020, R=0.100, rho_c=1.5e6, T0=600.
         dt = dt_factor * (R - r_i) ** 2 / alpha
     T = np.full(N, float(T0))
     Etot = C.sum() * (T0 - Tf)
-    t, E = 0.0, 0.0
+    t, E, Eout = 0.0, 0.0, 0.0
     ts, Es = [0.0], [0.0]
     ab = np.zeros((3, N))
     lower = -Gf
@@ -45,6 +45,8 @@ def simulate(k, Rc=0.0, N=400, dt=None, r_i=0.020, R=0.100, rho_c=1.5e6, T0=600.
             rhs[-1] += Gout * T_out
         T = solve_banded((1, 1), ab, rhs)
         E += Gin * (T[0] - Tf) * dt                # backward-Euler flux at the new state
+        if outer == "dirichlet":
+            Eout += Gout * (T[-1] - T_out) * dt     # heat leaving through the outer face
         t += dt
         n += 1
         ts.append(t); Es.append(E)
@@ -61,4 +63,4 @@ def simulate(k, Rc=0.0, N=400, dt=None, r_i=0.020, R=0.100, rho_c=1.5e6, T0=600.
         t_stop = float(np.interp(stop_fraction * Etot, Es[j - 1:j + 1], ts[j - 1:j + 1]))
     stored_change = float((C * (T - T0)).sum())
     return {"t": ts, "E": Es, "T_final": T, "r": rc, "Etot": float(Etot), "t_stop": t_stop,
-            "closure": float(E + stored_change), "alpha": alpha, "dr": dr}
+            "E_outer": float(Eout), "closure": float(E + Eout + stored_change), "alpha": alpha, "dr": dr}

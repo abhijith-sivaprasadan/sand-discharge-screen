@@ -47,3 +47,10 @@ def test_V4_grid_and_dt():
     dN, dT = abs(fineN - base) / fineN, abs(fineT - base) / fineT
     print(f"V4 t50: N200 {base:.1f} s, N400 {fineN:.1f} s ({100 * dN:.3f} %), dt/2 {fineT:.1f} s ({100 * dT:.3f} %)")
     assert dN <= 0.02 and dT <= 0.02
+
+
+def test_V3b_closure_with_outer_dirichlet():
+    r = radial.simulate(K, Rc=6.8e-4, N=200, outer="dirichlet", T_out=500.0, t_end=3.0e4)
+    print(f"V3b closure (outer Dirichlet) = {r['closure']:.3e} J/m, outer flux energy {r['E_outer']:.3e} J/m")
+    assert r["E_outer"] != 0.0
+    assert abs(r["closure"]) / r["Etot"] < 1e-9
