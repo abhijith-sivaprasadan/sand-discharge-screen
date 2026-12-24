@@ -1,0 +1,12 @@
+V1 steady log-profile max error = 0.0008 % of dT
+.V2 early-time energy: numeric 133611.809 analytic 128147.310 J/m rel diff 4.26 %
+.V3 closure residual = -6.929e-06 J/m (Etot 1.357e+07)
+.V4 t50: N200 9533.5 s, N400 9533.2 s (0.003 %), dt/2 9532.0 s (0.016 %)
+.
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_radial.py::test_V1_steady_log_profile
+PASSED tests/test_radial.py::test_V2_early_time_semi_infinite
+PASSED tests/test_radial.py::test_V3_closure
+PASSED tests/test_radial.py::test_V4_grid_and_dt
+4 passed in 3.19s
