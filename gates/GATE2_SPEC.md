@@ -114,3 +114,12 @@ Pairs: 9 runs x 4 levels = 36 (run, level) pairs; 72 fronts (one heating, one co
 * Claims allowed after this gate: only "reproduces/does not reproduce the DLR bed
   fronts at the stated tolerance with measured boundary conditions".  Nothing about
   sand, about any company's design or about scale-up.
+
+## Addendum A1 (written before any model-vs-data comparison, same day)
+* Model quantity compared with a thermocouple: arithmetic mean of the gas and solid
+  temperatures in the model cell nearest the sensor height (a 1 mm junction among
+  2.1 mm beads is neither purely gas nor purely solid).  Gas-only and solid-only curves
+  are reported as diagnostics and never selected after the fact.
+* Sensor heights are the nominal level heights 25, 48, 75, 98 mm above the bed inlet plane.
+* The lateral loss acts on the solid phase only.
+* Level 5 (150 mm) lies above the bed and is not modelled.
