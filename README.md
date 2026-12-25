@@ -17,7 +17,7 @@ A sand store holds plenty of heat, but it has to reach the pipe by conducting th
 The one-page version, with what I would test first: [docs/DESIGN_NOTE.md](docs/DESIGN_NOTE.md). A plan to measure the conductivity of a real sand is in [docs/BENCH_TEST_PLAN.md](docs/BENCH_TEST_PLAN.md); nothing has been measured yet.
 
 ## How far to trust it
-Each gate's question, inputs and pass limits were committed before its code was run. Failures are kept and never tuned away.
+Each gate's question, inputs and pass limits were committed before its code was run. Failures are kept and never tuned away. Gate 13 is the exception: it is exploratory, with its limits written down alongside the code.
 
 | Gate | Compared with | Result |
 |---|---|---|
@@ -26,6 +26,7 @@ Each gate's question, inputs and pass limits were committed before its code was 
 | [10](docs/GATE10_RESULT.md) | Closed form and independent finite elements | Passed. Compares design options; does not predict a unit |
 | [11](docs/GATE11_RESULT.md) | Closed forms, Gate 8 and Gate 10 models, design limits | Passed. Air loop, steam generator, fan, pipe wall and pressure-rule screening for one worked case |
 | [12](docs/GATE12_RESULT.md) | CoolProp, Gate 11, pressure limits | **Failed on one of nine:** constant demand lasts 5.8 % longer than Gate 11 (limit 5 %). Pressure, temperature, level and trip criteria pass |
+| [13](docs/GATE13_RESULT.md), exploratory | Gates 7 and 8, a separate solver | Solver agrees within 0.4 %. Temperature-dependent sand properties shift discharge and charge times by only 3 to 5 % |
 | [4](docs/GATE4_RESULT.md), [6](docs/GATE6_RESULT.md), [7](docs/GATE7_RESULT.md) | Analytic series, finite elements, MATLAB, OpenModelica | Passed. The basic conduction solver agrees with four other methods within 0.1 % |
 | [5](docs/GATE5_RESULT.md) | Analytic limits, steam tables | Passed: pressure drop, heat exchanger, steam duty, standby loss |
 | 1, [2](docs/GATE2_RESULT.md), [3a](docs/GATE3A_RESULT.md), [3b](docs/GATE3B_RESULT.md) | Packed beds with gas blown through (Sandia/Planet A, DLR/RWTH) | **Failed.** Kept as a record; a different concept from a buried pipe |
@@ -44,6 +45,7 @@ python run_gate9.py
 python run_gate10.py
 python run_gate11.py
 python run_gate12.py
+python run_gate13.py
 python make_figure.py
 python make_flowsheet.py
 python -m pytest tests -n 4
