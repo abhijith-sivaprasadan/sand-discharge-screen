@@ -1,4 +1,4 @@
-# Handover for Claude Code - sand-discharge-screen
+# Handover - sand-discharge-screen
 
 Owner: Abhijith Sivaprasadan. Read README.md, docs/BASELINE_AUDIT.md and gates/ first.
 
