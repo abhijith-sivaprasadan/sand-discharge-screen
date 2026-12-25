@@ -22,6 +22,8 @@ RECORDED_FAILURES = {
     "test_G9[M1 plain discharge]": "Gate 9 M1: predicted 6.8 h, measured 17.6 h",
     "test_G9[M2 plain charge]": "Gate 9 M2: with the assumed losses the model never reaches 57 C",
     "test_G9[M3 ranking]": "Gate 9 M3: annular and radial fins ranked the wrong way round",
+    "test_G14[P2 held out 20 annular]": "Gate 14 P2: 8.3 K against 3 K",
+    "test_G14[P2 held out 8 radial]": "Gate 14 P2: 6.6 K against 3 K",
     "test_G12[D5 constant demand]": "Gate 12 D5: 8.46 h against 8 h, limit 5 %",
     "test_G9[M4 reduction by fins]": "Gate 9 M4: radial fins under-predicted by 23 to 28 points",
 }

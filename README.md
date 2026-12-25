@@ -12,7 +12,7 @@ A sand store holds plenty of heat, but it has to reach the pipe by conducting th
 3. **Temperature is the strongest lever, then conductivity and fins.** From 312 to 1000 C, the pipe needed per kilowatt falls about 7 times. Fins cut it by about 30 % and raise the share of heat delivered from 58 to 82 %.
 4. **An air loop at atmospheric pressure looks workable.** For 45.6 kg/h of 5 bar steam over 8 hours, the model needs about 99 m of finned pipe, against 90 m with a 10 bar loop. The fan averages 0.7 kW, but needs four times that at the end.
 5. **Fan and bypass control can hold the steam pressure, until the fan runs out.** In simulation, demand swings between 60 and 130 % stay within 0.1 bar of the 5 bar setpoint for 7 hours. Then a 130 % peak meets a cooling store and pressure is lost. About 5 % more pipe removes that.
-6. **The model failed against a measured store.** With conductivity borrowed from another silica sand it predicted a 6.8 h discharge; the measurement was 17.6 h. So the first thing to do on a real store is measure its own sand and heat losses.
+6. **The model failed against a measured store.** With conductivity borrowed from another silica sand it predicted a 6.8 h discharge; the printed time was 17.6 h, and the plotted curves give about 9.6 h. A follow-up found that changing the sand conductivity or heat loss alone does not explain the miss: the data point to an extra resistance next to the pipe, and cannot give the conductivity itself. So the first thing to do on a real store is measure its sand, with the heat input, close to the pipe.
 
 The one-page version, with what I would test first: [docs/DESIGN_NOTE.md](docs/DESIGN_NOTE.md). A plan to measure the conductivity of a real sand is in [docs/BENCH_TEST_PLAN.md](docs/BENCH_TEST_PLAN.md); nothing has been measured yet.
 
@@ -27,6 +27,7 @@ Each gate's question, inputs and pass limits were committed before its code was 
 | [11](docs/GATE11_RESULT.md) | Closed forms, Gate 8 and Gate 10 models, design limits | Passed. Air loop, steam generator, fan, pipe wall and pressure-rule screening for one worked case |
 | [12](docs/GATE12_RESULT.md) | CoolProp, Gate 11, pressure limits | **Failed on one of nine:** constant demand lasts 5.8 % longer than Gate 11 (limit 5 %). Pressure, temperature, level and trip criteria pass |
 | [13](docs/GATE13_RESULT.md), exploratory | Gates 7 and 8, a separate solver | Solver agrees within 0.4 %. Temperature-dependent sand properties shift discharge and charge times by only 3 to 5 % |
+| [14](docs/GATE14_RESULT.md) | Temperature curves from the Gate 9 experiment | **Failed.** Fits the plain pipe within 1.4 K, but misses held-out fin cases by 7 to 8 K. Shows which causes the data can and cannot separate |
 | [4](docs/GATE4_RESULT.md), [6](docs/GATE6_RESULT.md), [7](docs/GATE7_RESULT.md) | Analytic series, finite elements, MATLAB, OpenModelica | Passed. The basic conduction solver agrees with four other methods within 0.1 % |
 | [5](docs/GATE5_RESULT.md) | Analytic limits, steam tables | Passed: pressure drop, heat exchanger, steam duty, standby loss |
 | 1, [2](docs/GATE2_RESULT.md), [3a](docs/GATE3A_RESULT.md), [3b](docs/GATE3B_RESULT.md) | Packed beds with gas blown through (Sandia/Planet A, DLR/RWTH) | **Failed.** Kept as a record; a different concept from a buried pipe |
@@ -46,6 +47,7 @@ python run_gate10.py
 python run_gate11.py
 python run_gate12.py
 python run_gate13.py
+python run_gate14.py    # several minutes
 python make_figure.py
 python make_flowsheet.py
 python -m pytest tests -n 4

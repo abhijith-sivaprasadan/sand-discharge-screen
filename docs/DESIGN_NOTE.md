@@ -26,7 +26,7 @@ A closed air loop carries the heat to a small steam generator, with the fan in t
 - **A 1000 C store and a pressurised loop do not mix.** At 1000 C, creep limits a 20 x 2 mm heat-resistant steel pipe to about 6 bar.
 
 ## Why these numbers are not a design
-The same type of model missed a measured store badly: 6.8 h predicted, 17.6 h measured. The sand properties were borrowed and the heat losses assumed. The fin effect is real in that experiment (62 to 79 % shorter discharge), but the model did not rank the fins correctly. Treat the table as a comparison, with pipe length uncertain by a factor of about two.
+The same type of model missed a measured store badly: 6.8 h predicted, 17.6 h printed in the paper (about 9.6 h on its own plotted curves, see [Gate 14](GATE14_RESULT.md)). The sand properties were borrowed and the heat losses assumed. The fin effect is real in that experiment (62 to 79 % shorter discharge by the printed times, 54 to 73 % by the curves), but the model did not rank the fins correctly. Treat the table as a comparison, with pipe length uncertain by a factor of about two.
 
 ## What I would test first
 1. **Conductivity of the actual sand, packed and dried as in the store**, from room temperature up to working temperature. It is the largest unknown: published values run from 0.15 to 0.55 W/mK.

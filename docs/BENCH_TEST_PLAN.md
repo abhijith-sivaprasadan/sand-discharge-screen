@@ -94,7 +94,7 @@ For run 1, use a separate plastic pipe and seal the lower end of the rod. Dry th
 In simulated tests with realistic errors, 95 % came within 8 % on B2 and within 15 % on B4. Tighter limits would often fail a good rig.
 
 ## What the result can and cannot say
-**Can:** the conductivity of this sand, dry, packed this way, at roughly 25-60 C, with an uncertainty; whether it is nearer the 0.15 used in the published Solstice study, the 0.19 that fitted Gate 9, or 0.28; how much moisture matters; whether the model predicts a real rig.
+**Can:** the conductivity of this sand, dry, packed this way, at roughly 25-60 C, with an uncertainty; whether it is nearer the 0.15 used in the published Solstice study, or the 0.28 borrowed in Gate 9; how much moisture matters; whether the model predicts a real rig.
 
 **Cannot:** anything at 600 C, where radiation between grains matters; the sand in Gate 9 or in Solstice's store; "validated".
 

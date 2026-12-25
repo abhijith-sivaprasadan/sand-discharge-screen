@@ -25,6 +25,8 @@ No sensitivity in the spec rescues it: conductivity 0.24 to 0.33 W/mK gives 7.3 
 One slip on our side: the first run used a side loss of 1.37 W/m2K instead of the 1.10 in the spec. It was corrected to the spec before recording. Every criterion failed either way.
 
 ## Diagnosis (a fit, not a prediction)
+> **Withdrawn on 25 Dec 2026.** The paper's plotted curves show the plain store at about 48 C, not 57 C, when charging ended, so the case below for a smaller heat loss and 0.19 W/mK no longer holds. See [Gate 14](GATE14_RESULT.md). The outcome above is unchanged; the original text is kept.
+
 - **Heat loss was over-estimated.** The real store did reach 57 C, so it lost much less heat than foam-and-acrylic handbook values imply, or the thermocouples read warm along their steel sheaths. The paper does not let us separate the two.
 - **The sand conducts less than the borrowed value.** With no loss, one apparent conductivity, 0.19 W/mK (diffusivity 1.5e-7 m2/s), matches both plain-pipe times within 6 %: 12.1 h and 16.6 h. The borrowed value was 0.28. Only the diffusivity is identified, since density was not reported either.
 - **It does not carry over to the fins.** With the fitted values the annular cases still charge about 2.7 times too fast (2.4 h against 6.8 h), while the radial cases discharge 33 to 35 % too slowly. Imperfect fin joints and the unreported thermocouple angle relative to the fins could both do this. We have no evidence to choose.
