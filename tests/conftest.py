@@ -30,6 +30,9 @@ RECORDED_FAILURES = {
     "test_G17[D1 steam hours every day]": "Gate 17 D1: 7.0 h against 7.6 h",
     "test_G17[D2 air at the charging fan]": "Gate 17 D2: 608 C against 350 C",
     "test_G17[D4 steam per electricity]": "Gate 17 D4: 0.64 against 0.80",
+    "test_G18[D1 good rig passes B4]": "Gate 18 D1: 92 % against 95 %",
+    "test_G18[D4 finds a doubled contact]": "Gate 18 D4: 7 % against 80 %",
+    "test_G18_replacement_limits[E1 good rig passes B4 and B5]": "Gate 18 E1: 88 % against 95 %",
     "test_G12[D5 constant demand]": "Gate 12 D5: 8.46 h against 8 h, limit 5 %",
     "test_G9[M4 reduction by fins]": "Gate 9 M4: radial fins under-predicted by 23 to 28 points",
 }

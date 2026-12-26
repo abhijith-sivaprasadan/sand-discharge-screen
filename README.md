@@ -46,8 +46,8 @@ Needs Python 3.10 and gcc.
 ```
 pip install -r requirements.txt
 python -m pytest tests -n 4
-python run_gate11.py       # any single gate, 8 to 17
-python reproduce.py        # reruns Gates 8 to 17 and compares every number
+python run_gate11.py       # any single gate, 8 to 18
+python reproduce.py        # reruns Gates 8 to 18 and compares every number
 ```
 Recorded gate failures show as `xfailed`; if one ever starts passing, the suite goes red. Times, data and figures: [docs/REPRODUCE.md](docs/REPRODUCE.md).
 

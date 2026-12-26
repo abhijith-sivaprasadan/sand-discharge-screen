@@ -71,13 +71,24 @@ def k_steady(T1, T2, r1, r2, q):
     return q * np.log(r2 / r1) / (2 * np.pi * (T1 - T2))
 
 
+def readings(rig, x, power, hours, r_probe, **mesh):
+    """What the sensors would read (rise above the room, rod first) for the unknowns x in the order fit_joint uses.
+
+    x: log k, log rho c, log Rc, log h_side; rod heat capacity and power (relative); radius shifts [m]; offsets [K].
+    """
+    from dataclasses import replace
+
+    m = len(r_probe)
+    k, c, Rc, h = np.exp(x[:4])
+    r = simulate(replace(rig, Rc=Rc, h_side=h, rc_rod=rig.rc_rod * (1 + x[4])), k, c, power, hours, r_probe + x[6:6 + m], **mesh)
+    return r["t"], (1 + x[5]) * r["T"], x[6 + m:]
+
+
 def fit_joint(rig, t, T, power, r_probe, noise=0.1, start=(0.25, 1.35e6, 5e-3), n=24, **mesh):
     """k, rho c and contact from the rod and the sand sensors together (Gate 15).  T: rod first, then each r_probe.
 
     Sensor radii (0.5 mm), offsets (0.1 K), power (1.4 %) and rod heat capacity (5 %) may move within those spreads.
     """
-    from dataclasses import replace
-
     mesh, m = dict(dt=60.0, Nr=30, Nz=12) | mesh, len(r_probe)
     at = np.geomspace(max(120.0, t[0]), t[-1], n)
     y = np.column_stack([np.interp(at, t, T[:, j]) for j in range(m + 1)])
@@ -85,9 +96,8 @@ def fit_joint(rig, t, T, power, r_probe, noise=0.1, start=(0.25, 1.35e6, 5e-3), 
     first = np.r_[np.log([*start, rig.h_side]), np.zeros(len(sd) - 4)]
 
     def model(x):
-        k, c, Rc, h = np.exp(x[:4])
-        r = simulate(replace(rig, Rc=Rc, h_side=h, rc_rod=rig.rc_rod * (1 + x[4])), k, c, power, t[-1] / 3600.0, r_probe + x[6:6 + m], **mesh)
-        return (1 + x[5]) * np.column_stack([np.interp(at, np.r_[0.0, r["t"]], np.r_[0.0, r["T"][:, j]]) for j in range(m + 1)]) + x[6 + m:]
+        ts, Ts, off = readings(rig, x, power, t[-1] / 3600.0, r_probe, **mesh)
+        return np.column_stack([np.interp(at, np.r_[0.0, ts], np.r_[0.0, Ts[:, j]]) for j in range(m + 1)]) + off
 
     err = lambda x: np.r_[((model(x) - y) / noise).ravel(), (x - first) / sd]
     scale = np.minimum(sd, 0.3)
@@ -102,6 +112,7 @@ def fit_joint(rig, t, T, power, r_probe, noise=0.1, start=(0.25, 1.35e6, 5e-3), 
     lo, hi = np.full(len(sd), -np.inf), np.full(len(sd), np.inf)
     lo[:4], hi[:4] = np.log([0.05, 5e5, 1e-5, 0.5]), np.log([2.0, 6e6, 0.2, 100.0])
     s = least_squares(err, first, jac=jac, bounds=(lo, hi), x_scale=scale, xtol=1e-7, ftol=1e-7)
-    half = 1.96 * np.sqrt(np.diag(np.linalg.inv(s.jac.T @ s.jac)))[:3]
+    cov = np.linalg.inv(s.jac.T @ s.jac)
+    half = 1.96 * np.sqrt(np.diag(cov))[:3]
     out = dict(zip(("k", "rho_c", "Rc", "h_side"), map(float, np.exp(s.x[:4]))))
-    return out | dict(uncertainty_pct=dict(zip(("k", "rho_c", "Rc"), map(float, 100 * half))), rms_K=float(np.sqrt(np.mean((model(s.x) - y) ** 2))))
+    return out | dict(x=s.x, cov=cov) | dict(uncertainty_pct=dict(zip(("k", "rho_c", "Rc"), map(float, 100 * half))), rms_K=float(np.sqrt(np.mean((model(s.x) - y) ** 2))))

@@ -1,6 +1,6 @@
 """Rerun the recorded gates in a temporary copy and compare every number with results/.  See docs/REPRODUCE.md.
 
-python reproduce.py            all of Gates 8 to 17
+python reproduce.py            all of Gates 8 to 18
 python reproduce.py 10 12      only these
 The recorded files are never changed.
 """
@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-GATES = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+GATES = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
 REL, ABS = 0.005, 1e-6              # 0.5 %, or 1e-6 for rounding-level numbers such as energy balances
 
 

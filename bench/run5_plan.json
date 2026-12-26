@@ -1,0 +1,4 @@
+{
+ "note": "Planned heater power for run 5, frozen with the prediction. Limits: docs/BENCH_TEST_PLAN.md.",
+ "steps": [{"hours": 2, "watts": 3.0}, {"hours": 1, "watts": 1.5}, {"hours": 2, "watts": 0.0}]
+}

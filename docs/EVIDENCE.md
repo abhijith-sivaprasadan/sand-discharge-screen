@@ -19,6 +19,7 @@ The question, inputs and pass limits of each gate were committed before its code
 | [15](GATE15_RESULT.md) | Simulated bench runs with realistic errors | **Failed on two of eight.** The rig can separate sand from contact, but not with the analysis and power first planned; the plan was changed |
 | [16](GATE16_RESULT.md) | Gates 10 to 12 rerun over the range of sand and contact | **Failed on one of five conclusions:** 5 % spare pipe is not enough. Fins, atmospheric loop, controller and temperature conclusions hold throughout |
 | [17](GATE17_RESULT.md) | Gate 11, mirrored discharge, daily targets | **Failed on three of eight.** Repeated days give 7.0 h of steam, not 8; the charging air is too hot for the fan and costs too much fan power |
+| [18](GATE18_RESULT.md) | 120 made-up bench campaigns | **Failed on three of ten.** The prediction test for the bench now exists. Its first pass limit could not see the contact and was replaced; the new limits find wrong models but still reject about 1 good rig in 9 |
 | [4](GATE4_RESULT.md), [6](GATE6_RESULT.md), [7](GATE7_RESULT.md) | Analytic series, finite elements, MATLAB, OpenModelica | Passed. The basic conduction solver agrees with four other methods within 0.1 % |
 | [5](GATE5_RESULT.md) | Analytic limits, steam tables | Passed: pressure drop, heat exchanger, steam duty, standby loss |
 | 1, [2](GATE2_RESULT.md), [3a](GATE3A_RESULT.md), [3b](GATE3B_RESULT.md) | Packed beds with gas blown through (Sandia/Planet A, DLR/RWTH) | **Failed.** Kept as a record; a different concept from a buried pipe |
@@ -53,5 +54,7 @@ Each one runs as a strict expected failure in the test suite: if it ever starts 
 | 16 | R3 5 % pipe margin | design conclusion | Pipe sizing in Gate 12 | Measure the sand first |
 | 17 | D1 daily steam hours | design conclusion | Pipe sizing in Gate 11 | More pipe or less heat loss |
 | 17 | D2 fan air, D4 electricity | design conclusion | Charging through the air loop | Another way of charging |
+| 18 | D1, D4 first limit for run 5 | bench design | The old bench plan | Limit replaced before any measurement |
+| 18 | E1 good rig rejected too often | bench design | How a failed run 5 is read | Repeat the run; steadier room |
 
 Gate 2 also failed criterion A (its uncertainty band missed the measurements). It needs the DLR data and is reported in its result file, not in this suite.

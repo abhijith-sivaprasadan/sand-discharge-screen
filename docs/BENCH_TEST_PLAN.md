@@ -8,6 +8,8 @@ Status: **plan only, nothing measured yet.** Freeze the "Pass limits" section wi
 
 > **Changed on 26 Dec 2026 after [Gate 15](GATE15_RESULT.md), before any measurement.** Gate 14 suggests the contact between metal and sand may be far worse than first assumed. The run now starts at 3 W instead of 4 W, and the main result is a joint fit of rod and sand sensors, because the slope alone could read 12 % low.
 
+> **Changed again on 26 Dec 2026 after [Gate 18](GATE18_RESULT.md), before any measurement.** Rehearsed on made-up data, the old limit for run 5 rejected up to 1 good rig in 5 and nearly always missed a doubled contact. It is replaced by B4 and B5 below, and the prediction is now written, sealed and scored by `predict_bench.py`.
+
 ![Build drawing of the rig](bench_rig.png)
 
 ## What to expect
@@ -76,7 +78,7 @@ About **3 600 SEK** with option A and nothing borrowed; about 1 400 SEK if logge
 | 1 | Known material | Agar gel, heater on for 1 h. Expect 0.606 W/mK at 25 C | half a day |
 | 2 | Dry sand, filling 1 | Dry until two weighings an hour apart differ by under 0.1 %; cool in a closed box; pour evenly; weigh what goes in. Heat 5 h at constant **3 W** (10.2 V on 35 ohm). Use 4 W in later runs only if the rod stayed below 60 C | 1 day |
 | 3, 4 | Fillings 2 and 3 | Empty, refill the same way, repeat run 2 | 2 days |
-| 5 | Prediction test | Filling 3, back at room temperature. 2 h at full power, 1 h at half, 2 h off. **Write down the model's prediction before switching on** | 1 day |
+| 5 | Prediction test | Filling 3, back at room temperature. 2 h at 3 W, 1 h at 1.5 W, 2 h off, switching within a minute of the plan. **Freeze and commit the prediction before switching on** (below) | 1 day |
 | 6 | Sand as bought | Not dried, weighed for moisture, 1 h | half a day |
 
 Between runs, wait until all sensors agree within 0.2 K; allow one night. Power goes with voltage squared: 3 W needs 10.2 V and 1.5 W needs 7.2 V on 35 ohm. Use an adjustable supply, or 12 V with a 6 ohm resistor in series for 3 W and 23 ohm for 1.5 W (5 W types).
@@ -84,7 +86,22 @@ For run 1, use a separate plastic pipe and seal the lower end of the rod. Dry th
 
 **Log** every 10 s: the columns of `bench/log_template.csv`. Note volts and amps at the start, after 10 min and each hour. Keep the room steady: no sun, no fan, no open window.
 
-**Analyse** runs 1-4: `python analyse_bench.py run2.csv bench/rig.json`. For run 1, use a second copy of `rig.json` holding that pipe's radius and the gel mass.
+**Analyse** runs 1-4: `python analyse_bench.py run2.csv bench/rig.json`. For run 1, use a second copy of `rig.json` holding that pipe's radius and the gel mass. Keep one `rig.json` per filling, with its own sand mass and sensor radii.
+
+**Predict run 5** after run 4:
+```
+python predict_bench.py freeze frozen.json --runs run2.csv run3.csv run4.csv --rigs rig2.json rig3.json rig4.json
+git add frozen.json run2.csv run3.csv run4.csv rig2.json rig3.json rig4.json
+git commit -m "Prediction of run 5"        # push it too: the date on GitHub is the evidence
+```
+**Score run 5** afterwards. This step never fits anything, and stops if the frozen file was changed or not committed:
+```
+python predict_bench.py score frozen.json run5.csv --figure run5.png
+```
+If the power was more than 5 % of 3 W away from the plan, the sand did not start at room temperature, or the log has gaps, the answer is "not a valid test": repeat the run with the same frozen file.
+
+![Example of the run 5 figure, drawn from made-up data](run5_rehearsal.png)
+*Example with made-up data. Nothing here is measured.*
 
 ## Pass limits (freeze before run 1)
 | ID | Check | Limit | If it fails |
@@ -92,12 +109,13 @@ For run 1, use a separate plastic pipe and seal the lower end of the rod. Dry th
 | B1 | Agar gel against 0.606 W/mK | 10 % | Stop. Check power, length and rod heat capacity before any sand result |
 | B2 | Fit against slope, each filling | 10 % | Check positions and offsets; report both values |
 | B3 | Spread of the three fillings, highest to lowest | 10 % | Report the range as the result, not the mean |
-| B4 | Run 5 predicted from fillings 1-3, three sand sensors, 10 min means | 15 % of each sensor's peak rise | Report as a model failure, as in Gate 9 |
+| B4 | Run 5 predicted from fillings 1-3, three sand sensors, 10 min means | 20 % of each sensor's peak rise | Report as a model failure, as in Gate 9 |
+| B5 | Same run, rod and sand sensors: points inside the prediction's 95 % band | at least 90 % | As B4. Rod only: suspect the contact |
 
-In simulated tests with realistic errors, 95 % came within 8 % on B2 and within 15 % on B4. Tighter limits would often fail a good rig.
+In simulated tests with realistic errors, 95 % came within 8 % on B2 (at the 4 W first planned). For run 5, B4 and B5 found every doubled contact and every 30 % error in conductivity, but **also rejected about 1 good rig in 9** ([Gate 18](GATE18_RESULT.md)). So if run 5 fails, repeat it once with the same frozen file and report both.
 
 ## What the result can and cannot say
-**Can:** the conductivity of this sand, dry, packed this way, at roughly 25-60 C, with an uncertainty; whether it is nearer the 0.15 used in the published Solstice study, or the 0.28 borrowed in Gate 9; how much moisture matters; whether the model predicts a real rig.
+**Can:** the conductivity of this sand, dry, packed this way, at roughly 25-60 C, with an uncertainty; whether it is nearer the 0.15 used in the published Solstice study, or the 0.28 borrowed in Gate 9; how much moisture matters; whether the model predicts a second run on the same rig and filling, with changing power.
 
 **Cannot:** anything at 600 C, where radiation between grains matters; the sand in Gate 9 or in Solstice's store; "validated".
 

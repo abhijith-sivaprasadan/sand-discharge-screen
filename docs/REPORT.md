@@ -70,6 +70,8 @@ This says nothing about whether real sand behaves this way.
 ## 6. What a bench test would have to measure
 *Proposed, not done.* A heated rod in a tube of dry sand, below 75 C, would measure heat input and rod temperature directly, which reference [2] does not report well enough. In simulated runs with realistic errors, fitting the rod and three sand sensors together gives conductivity within 3.4 % and separates it from the contact. The analysis planned at first would have read 12 % low with a poor contact, and the rod could have reached 80 C, so both were changed before any test ([Gate 15](GATE15_RESULT.md), [plan](BENCH_TEST_PLAN.md)).
 
+The last run is a prediction: parameters are fixed and committed first, then a run with changing power is scored without refitting. In 60 rehearsals on made-up data, the pass limits found every doubled contact and every 30 % error in conductivity, but also rejected 7 good rigs, so a failed run is to be repeated once ([Gate 18](GATE18_RESULT.md)).
+
 ## 7. What limits the steam rate
 In the prototype geometry, sand starting at 500 C gives 4.0 kW on average over the first 32 minutes. By the conversion in [1] (2.59 MJ/kg) that heat is worth 5.6 kg/h of steam, and 1.7 kg/h after 8 hours, against a pipe-side 45.6 kg/h. These are heat rates, not steam produced: at the published air flow the outlet drops below 110 C, the assumed minimum for boiling water, after about 3 minutes ([Gate 8](GATE8_RESULT.md)). The worked case below uses less flow and warm return air to keep the heat usable. Halving the air-side heat transfer costs 3 %; doubling the sand's conductivity adds 49 %.
 
