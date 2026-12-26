@@ -31,6 +31,7 @@ Written by `make_claims.py`; do not edit by hand. Every number is compared with 
 | C15 | 5 % spare pipe is enough margin | D | Not supported: 11 of 24 cases | Unmeasured sand, one discharge | The odds of failure: the range is not a probability |
 | C16 | The worked case gives 8 h of steam every day | D | Not supported: 7.0 h | 400 mm insulation, hot-air charging at 650 C | How a real store is charged |
 | C17 | The discharge air loop can also charge the store | D | Not supported: 608 C at the fan | Fan in the return leg, up to twice the design flow | That charging is impossible: heating at the pipe avoids it |
+| C18 | The bench prediction test would notice a wrong model: every doubled contact and every 30 % error in conductivity in 60 rehearsals | N | Supported in simulation; also rejects 12 % of good rigs | Made-up data with assumed errors | Any prediction of a real rig: nothing has been measured |
 
 ## Where each number comes from
 
@@ -53,3 +54,4 @@ Written by `make_claims.py`; do not edit by hand. Every number is compared with 
 | C15 | [spec](../gates/GATE16_SPEC.md), [result](GATE16_RESULT.md) | `0cd4f92` | 11: `gate16.json` criteria/R3 five percent more pipe/value |
 | C16 | [spec](../gates/GATE17_SPEC.md), [result](GATE17_RESULT.md) | `2a84501` | 7: `gate17.json` criteria/D1 steam hours every day/value |
 | C17 | [spec](../gates/GATE17_SPEC.md), [result](GATE17_RESULT.md) | `2a84501` | 608: `gate17.json` criteria/D2 air at the charging fan/value<br>0.64: `gate17.json` criteria/D4 steam per electricity/value |
+| C18 | [spec](../gates/GATE18_SPEC.md), [result](GATE18_RESULT.md) | `c79832a` | 100: `gate18.json` confirmation/criteria/E2 finds conductivity +30 %/value<br>100: `gate18.json` confirmation/criteria/E3 finds a doubled contact/value<br>12: `gate18.json` confirmation/found_pct/none |

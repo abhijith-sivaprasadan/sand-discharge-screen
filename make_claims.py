@@ -13,7 +13,7 @@ CLASSES = {"N": "Numerical check: the equations are solved correctly",
            "P": "Prediction of measurements not used in a fit",
            "D": "Design conclusion inside the model, with stated inputs"}
 COMMIT = {4: "bdc196a", 6: "30b6b0d", 8: "5dca180", 9: "def4fc0", 10: "31dbb6c", 11: "eee15ae", 12: "7c73233", 13: "1e9f7dc", 14: "cc34a58",
-          15: "0cd4f92", 16: "0cd4f92", 17: "2a84501"}
+          15: "0cd4f92", 16: "0cd4f92", 17: "2a84501", 18: "c79832a"}
 # id, claim, class, gate, status, applies to, does not show, checks
 CLAIMS = [
     ("C01", "The finned-cell solver agrees with independent finite elements within 0.2 %", "N", 10, "Passed", "Linear conduction, constant properties", "That the inputs describe real sand",
@@ -51,6 +51,9 @@ CLAIMS = [
      [("gate17", "criteria/D1 steam hours every day/value", 1, 7.0, 0.05)]),
     ("C17", "The discharge air loop can also charge the store", "D", 17, "Not supported: 608 C at the fan", "Fan in the return leg, up to twice the design flow", "That charging is impossible: heating at the pipe avoids it",
      [("gate17", "criteria/D2 air at the charging fan/value", 1, 608, 0.5), ("gate17", "criteria/D4 steam per electricity/value", 1, 0.64, 0.005)]),
+    ("C18", "The bench prediction test would notice a wrong model: every doubled contact and every 30 % error in conductivity in 60 rehearsals", "N", 18, "Supported in simulation; also rejects 12 % of good rigs", "Made-up data with assumed errors", "Any prediction of a real rig: nothing has been measured",
+     [("gate18", "confirmation/criteria/E2 finds conductivity +30 %/value", 1, 100, 0.5), ("gate18", "confirmation/criteria/E3 finds a doubled contact/value", 1, 100, 0.5),
+      ("gate18", "confirmation/found_pct/none", 1, 12, 0.5)]),
 ]
 
 
