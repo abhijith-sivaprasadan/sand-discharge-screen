@@ -40,3 +40,19 @@ If D1, D3 or D4 fails, the plan's pass limits are changed before any measurement
 
 ## Claim boundaries
 May say: the prediction test is ready to run, and what it could and could not detect if the assumed errors are right. May not say: that the model predicts a real rig. Run 5 uses the same rig, sensors and filling as run 4, so it tests the model over time and power, not on new sand or another geometry.
+
+## Added after the first run, committed before the confirming run
+First run: D1 failed (91.7 % of good rigs pass, limit 95 %) and D4 failed (7 %, limit 80 %); the rest passed. Those verdicts stand. The replacement below was chosen by looking at those 60 campaigns, so it is tested on 60 new ones (seeds 100 to 114).
+
+New pass limits for run 5, both needed:
+- **B4:** largest difference at each sand sensor at most **20 %** of that sensor's peak rise (was 15 %).
+- **B5:** at least **90 %** of the 10 min means, rod included, inside the 95 % band.
+
+| ID | Criterion, new campaigns only | Limit |
+|---|---|---|
+| E1 | Good rig passes B4 and B5 | 95 % of campaigns |
+| E2 | Conductivity +30 % is found | 80 % |
+| E3 | Contact doubled from 0.020 is found | 80 % |
+| E4 | Heat capacity +30 % is found | 80 % |
+
+If one fails it is reported and the limits are not tuned again.
