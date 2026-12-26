@@ -14,12 +14,14 @@ Use that Python for the commands below. Library versions are fixed in `requireme
 | Command | What it does | Time, 4 cores |
 |---|---|---|
 | `python -m pytest tests -n 4` | All tests. Recorded gate failures show as `xfailed` and turn the suite red if they ever pass | about 3 min |
-| `python reproduce.py` | Reruns Gates 8 to 18 in a temporary copy and compares every number with `results/` | about 1 h, of which Gates 14 and 18 take 20 to 25 min each |
+| `python reproduce.py` | Reruns Gates 8 to 18 in a temporary copy and compares every number with `results/` | 45 min to 1 h, mostly Gates 14 and 18 |
 | `python reproduce.py 11 17` | The same for chosen gates | |
 
 `reproduce.py` accepts 0.5 % difference per number, or 1e-6 for rounding-level values. It never changes the recorded files.
 
-**Last full run, 26 December 2026, version 1.0.0:** a fresh clone with a newly installed environment reproduced all 34,330 recorded values of Gates 8 to 17 within that tolerance, and no verdict changed. It ran on the same Windows PC as the original work, so it shows the instructions are complete, not that every machine agrees. The test suite also runs on Linux at each push.
+**Last full run, 26 December 2026, commit `d73d2fa` (after version 1.0.1):** a fresh clone reproduced all 37,428 recorded values of Gates 8 to 18 within that tolerance, and no verdict changed. It took 42 minutes and used the Python environment already installed on the PC. The version 1.0.0 run earlier that day installed a new environment from `requirements.txt` as well, and reproduced all 34,330 values of Gates 8 to 17. The library versions have not changed since.
+
+Both ran on the same Windows PC as the original work, so they show the instructions are complete, not that every machine agrees. The test suite also runs on Linux at each push.
 
 ## Redraw
 | File | Made by |
