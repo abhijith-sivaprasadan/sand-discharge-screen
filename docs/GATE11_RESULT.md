@@ -70,6 +70,8 @@ Design pressure taken as gauge pressure plus 10 %.
 The steam generator drives the approval work, whatever the air loop does. Keeping its volume small matters most. We assumed it falls under Table 5 (heated, with a risk of overheating); the manufacturer has to judge that.
 
 ## What this suggests
+> Added 26 Dec 2026: this covers discharging once. [Gate 17](GATE17_RESULT.md) shows the loop cannot also charge the store as drawn, and that daily use needs 10 to 15 % more pipe.
+
 Start with an **atmospheric air loop, short parallel passes and the fan in the cool return leg.** It costs some pipe and fan power, but it avoids pressurised hot pipework and a special pressurised fan, and leaves the option of a hotter store. The [flow sheet](flowsheet.png) shows this case.
 
 ## Claim boundaries

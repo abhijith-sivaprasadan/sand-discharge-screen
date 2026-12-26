@@ -13,7 +13,9 @@ Kept short on purpose. Details and limits are in each gate's result file.
 | The bench rig can separate sand from contact | Simulated | 15 | Nothing measured yet |
 | Fins save pipe; atmospheric loop is workable; temperature is the strongest lever | Holds over the whole range of sand and contact tried | 10, 11, 16 | Rests on the fin model that failed Gates 9 and 14 |
 | Fan and bypass control holds steam pressure | Simulated; holds if the pipe suits the sand | 12, 16 | No hardware |
-| 5 % more pipe is enough margin | **Not supported:** fails in 13 of 24 cases | 16 | About a quarter more covers the range tried |
+| 5 % more pipe is enough margin | **Not supported:** fails in 13 of 24 cases | 16 | About a quarter more covers one discharge; repeated daily with hot-air charging, up to half more (Gate 17) |
+| The worked case gives 8 h of steam every day | **Not supported:** about 7 h | 17 | 10 to 15 % more pipe restores it for the sand assumed |
+| The Gate 11 air loop can also charge the store | **Not supported:** 600 C at the fan | 17 | Heating at the pipe avoids it |
 
 ## Explanations for the Gate 9 miss
 | Explanation | Status |
@@ -43,5 +45,7 @@ Each one runs as a strict expected failure in the test suite: if it ever starts 
 | 14 | P2 held-out fins (2 cases) | model against measurement | Fin predictions | Bench test with fins |
 | 15 | D4 slope method, D5 rod temperature | bench design | The old bench plan | Plan changed before any measurement |
 | 16 | R3 5 % pipe margin | design conclusion | Pipe sizing in Gate 12 | Measure the sand first |
+| 17 | D1 daily steam hours | design conclusion | Pipe sizing in Gate 11 | More pipe or less heat loss |
+| 17 | D2 fan air, D4 electricity | design conclusion | Charging through the air loop | Another way of charging |
 
 Gate 2 also failed criterion A (its uncertainty band missed the measurements). It needs the DLR data and is reported in its result file, not in this suite.
