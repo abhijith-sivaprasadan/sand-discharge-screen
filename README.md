@@ -2,6 +2,8 @@
 
 **How much steam can a hot sand store actually sustain, what limits it, and what fixes that?**
 
+Version 1.0.0: a computational study. No measurements of its own yet.
+
 A sand store holds plenty of heat, but it has to reach the pipe by conducting through sand, which is a poor conductor. This repo puts numbers on that limit, starting from a published study of a 0.5 m prototype designed by Solstice AB.
 
 ![Steam rate from the sand against the published pipe capacity, and pipe needed against heat delivered](docs/headline.png)
@@ -15,51 +17,39 @@ A sand store holds plenty of heat, but it has to reach the pipe by conducting th
 6. **One good discharge is not a daily service.** Repeated every day, the same store gives about 7 hours of steam instead of 8, mainly because of heat loss. About 10 to 15 % more pipe restores it. The air loop as drawn cannot do the charging: air returns to its fan at 600 C.
 7. **The model failed against a measured store.** With conductivity borrowed from another silica sand it predicted a 6.8 h discharge; the printed time was 17.6 h, and the plotted curves give about 9.6 h. A follow-up found that changing the sand conductivity or heat loss alone does not explain the miss: the data point to an extra resistance next to the pipe, and cannot give the conductivity itself. So the first thing to do on a real store is measure its sand, with the heat input, close to the pipe.
 
-The one-page version, with what I would test first: [docs/DESIGN_NOTE.md](docs/DESIGN_NOTE.md). A plan to measure the conductivity of a real sand is in [docs/BENCH_TEST_PLAN.md](docs/BENCH_TEST_PLAN.md); nothing has been measured yet. What is supported, what failed and what is open is on one page: [docs/EVIDENCE.md](docs/EVIDENCE.md).
+## Read more
+| | |
+|---|---|
+| [Technical report](docs/REPORT.md) | The whole study: model, checks, failures, design advice |
+| [Design note](docs/DESIGN_NOTE.md) | One page, with what I would test first |
+| [Claim registry](docs/CLAIMS.md) | Each claim, its limits, and the result file behind each number |
+| [Bench test plan](docs/BENCH_TEST_PLAN.md) | How to measure one real sand; **nothing measured yet** |
+| [Flow sheet and pressure rules](docs/PID_PED_SCREENING.md) | Generic, screening only, not compliance |
 
 ## How far to trust it
-Each gate's question, inputs and pass limits were committed before its code was run. Failures are kept and never tuned away. Gate 13 is the exception: it is exploratory, with its limits written down alongside the code.
+**The numerics are checked. The physics is not validated.**
 
-| Gate | Compared with | Result |
-|---|---|---|
-| [8](docs/GATE8_RESULT.md) | Published CFD of the Solstice prototype (Lund University, 2026) | **Failed overall.** Coupled sand and fluid model passes: outlet temperature rise within 15 %. Oil heat transfer and pressure drop do not match |
-| [9](docs/GATE9_RESULT.md) | Measured sand store with plain and finned pipe, 15-70 C (Energies 2024, 17, 5402) | **Failed.** Discharge time, charge time and fin ranking all missed |
-| [10](docs/GATE10_RESULT.md) | Closed form and independent finite elements | Passed. Compares design options; does not predict a unit |
-| [11](docs/GATE11_RESULT.md) | Closed forms, Gate 8 and Gate 10 models, design limits | Passed. Air loop, steam generator, fan, pipe wall and pressure-rule screening for one worked case |
-| [12](docs/GATE12_RESULT.md) | CoolProp, Gate 11, pressure limits | **Failed on one of nine:** constant demand lasts 5.8 % longer than Gate 11 (limit 5 %). Pressure, temperature, level and trip criteria pass |
-| [13](docs/GATE13_RESULT.md), exploratory | Gates 7 and 8, a separate solver | Solver agrees within 0.4 %. Temperature-dependent sand properties shift discharge and charge times by only 3 to 5 % |
-| [14](docs/GATE14_RESULT.md) | Temperature curves from the Gate 9 experiment | **Failed.** Fits the plain pipe within 1.4 K, but misses held-out fin cases by 7 to 8 K. Shows which causes the data can and cannot separate |
-| [15](docs/GATE15_RESULT.md) | Simulated bench runs with realistic errors | **Failed on two of eight.** The rig can separate sand from contact, but not with the analysis and power first planned; the plan was changed |
-| [16](docs/GATE16_RESULT.md) | Gates 10 to 12 rerun over the range of sand and contact | **Failed on one of five conclusions:** 5 % spare pipe is not enough. Fins, atmospheric loop, controller and temperature conclusions hold throughout |
-| [17](docs/GATE17_RESULT.md) | Gate 11, mirrored discharge, daily targets | **Failed on three of eight.** Repeated days give 7.0 h of steam, not 8; the charging air is too hot for the fan and costs too much fan power |
-| [4](docs/GATE4_RESULT.md), [6](docs/GATE6_RESULT.md), [7](docs/GATE7_RESULT.md) | Analytic series, finite elements, MATLAB, OpenModelica | Passed. The basic conduction solver agrees with four other methods within 0.1 % |
-| [5](docs/GATE5_RESULT.md) | Analytic limits, steam tables | Passed: pressure drop, heat exchanger, steam duty, standby loss |
-| 1, [2](docs/GATE2_RESULT.md), [3a](docs/GATE3A_RESULT.md), [3b](docs/GATE3B_RESULT.md) | Packed beds with gas blown through (Sandia/Planet A, DLR/RWTH) | **Failed.** Kept as a record; a different concept from a buried pipe |
+| | Result |
+|---|---|
+| Solver against closed forms, finite elements, MATLAB and OpenModelica | Agrees within 0.2 % |
+| Coupled model against published CFD of the prototype | Outlet temperature rise within 15 %; oil heat transfer and pressure drop do not match |
+| Model against a measured sand store, 15-70 C | **Failed** on discharge time, charge time and fin ranking |
+| Fit to that store's plain pipe, tried on its fins | **Failed** by 7 to 8 K |
+| Design conclusions over a range of sand and contact | Four of five hold; 5 % spare pipe does not |
 
-- Gate 8 compares one simulation with another. No data from the prototype itself were available.
+- Pass limits were committed before each gate's code was run (Gate 13, exploratory, is the exception). Failures are kept and never tuned away: [all gates and failures](docs/EVIDENCE.md).
 - Nothing here has been checked against measurements above 70 C for a buried pipe.
 - Public information only. The prototype may have changed since the study, and nothing is claimed about Solstice's current design.
-- A generic [flow sheet](docs/flowsheet.png) and pressure-equipment screening are in [docs/PID_PED_SCREENING.md](docs/PID_PED_SCREENING.md). It is screening, not compliance.
 
 ## Run it
 Needs Python 3.10 and gcc.
 ```
 pip install -r requirements.txt
-python run_gate8.py
-python run_gate9.py
-python run_gate10.py
-python run_gate11.py
-python run_gate12.py
-python run_gate13.py
-python run_gate14.py    # several minutes
-python run_gate15.py    # about 2 minutes
-python run_gate16.py    # several minutes
-python run_gate17.py    # about 2 minutes
-python make_figure.py
-python make_flowsheet.py
 python -m pytest tests -n 4
+python run_gate11.py       # any single gate, 8 to 17
+python reproduce.py        # reruns Gates 8 to 17 and compares every number
 ```
-The other scripts take under a minute each. Recorded gate failures show as `xfailed`; if one ever starts passing, the suite goes red. The Gate 2 test that reads the DLR data skips unless `SDS_DLR_DIR` points to the dataset (Mendeley 10.17632/3pp86gdvh4.2, not redistributed).
+Recorded gate failures show as `xfailed`; if one ever starts passing, the suite goes red. Times, data and figures: [docs/REPRODUCE.md](docs/REPRODUCE.md).
 
 ## Main sources
 - T. Nagentra Ramachandran, *Numerical Study of Charging and Discharging in a Sand Battery*, MSc thesis, Lund University, 2026, ISRN LUTMDN/TMHP-26/5689-SE. This work extends that study.

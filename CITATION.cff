@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it as below.
+title: "sand-discharge-screen: how much steam can a hot sand store sustain?"
+type: software
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Sivaprasadan
+    given-names: Abhijith
+repository-code: https://github.com/abhijith-sivaprasadan/sand-discharge-screen

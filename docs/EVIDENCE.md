@@ -2,20 +2,26 @@
 
 Kept short on purpose. Details and limits are in each gate's result file.
 
-## Claims and their support
-| Claim | Kind of support | Gate | Limit of the claim |
-|---|---|---|---|
-| Conduction solver is numerically right | Verified against four other methods | 4, 6, 7 | Says nothing about real sand |
-| Coupled sand and air model follows the published prototype CFD | Compared with a simulation, not a measurement | 8 | Oil heat transfer and pressure drop do not match |
-| Model predicts a measured store | **Not supported** | 9, 14 | Failed on time, ranking and held-out fins |
-| The plain-pipe miss points to a resistance near the pipe | Fitted to published curves | 14 | Could also be loose sand or a misplaced sensor |
-| The published curves can give the sand's conductivity | **Not supported:** 0.18-0.48 W/mK all fit | 14 | Needs measured heat input |
-| The bench rig can separate sand from contact | Simulated | 15 | Nothing measured yet |
-| Fins save pipe; atmospheric loop is workable; temperature is the strongest lever | Holds over the whole range of sand and contact tried | 10, 11, 16 | Rests on the fin model that failed Gates 9 and 14 |
-| Fan and bypass control holds steam pressure | Simulated; holds if the pipe suits the sand | 12, 16 | No hardware |
-| 5 % more pipe is enough margin | **Not supported:** fails in 13 of 24 cases | 16 | About a quarter more covers one discharge; repeated daily with hot-air charging, up to half more (Gate 17) |
-| The worked case gives 8 h of steam every day | **Not supported:** about 7 h | 17 | 10 to 15 % more pipe restores it for the sand assumed |
-| The Gate 11 air loop can also charge the store | **Not supported:** 600 C at the fan | 17 | Heating at the pipe avoids it |
+Each claim, with its status, limits and checked numbers, is in the [claim registry](CLAIMS.md).
+
+## What each gate found
+The question, inputs and pass limits of each gate were committed before its code was run. Gate 13 is the exception: it is exploratory, with its limits written down alongside the code.
+
+| Gate | Compared with | Result |
+|---|---|---|
+| [8](GATE8_RESULT.md) | Published CFD of the Solstice prototype (Lund University, 2026) | **Failed overall.** Coupled sand and fluid model passes: outlet temperature rise within 15 %. Oil heat transfer and pressure drop do not match |
+| [9](GATE9_RESULT.md) | Measured sand store with plain and finned pipe, 15-70 C (Energies 2024, 17, 5402) | **Failed.** Discharge time, charge time and fin ranking all missed |
+| [10](GATE10_RESULT.md) | Closed form and independent finite elements | Passed. Compares design options; does not predict a unit |
+| [11](GATE11_RESULT.md) | Closed forms, Gate 8 and Gate 10 models, design limits | Passed. Air loop, steam generator, fan, pipe wall and pressure-rule screening for one worked case |
+| [12](GATE12_RESULT.md) | CoolProp, Gate 11, pressure limits | **Failed on one of nine:** constant demand lasts 5.8 % longer than Gate 11 (limit 5 %). Pressure, temperature, level and trip criteria pass |
+| [13](GATE13_RESULT.md), exploratory | Gates 7 and 8, a separate solver | Solver agrees within 0.4 %. Temperature-dependent sand properties shift discharge and charge times by only 3 to 5 % |
+| [14](GATE14_RESULT.md) | Temperature curves from the Gate 9 experiment | **Failed.** Fits the plain pipe within 1.4 K, but misses held-out fin cases by 7 to 8 K. Shows which causes the data can and cannot separate |
+| [15](GATE15_RESULT.md) | Simulated bench runs with realistic errors | **Failed on two of eight.** The rig can separate sand from contact, but not with the analysis and power first planned; the plan was changed |
+| [16](GATE16_RESULT.md) | Gates 10 to 12 rerun over the range of sand and contact | **Failed on one of five conclusions:** 5 % spare pipe is not enough. Fins, atmospheric loop, controller and temperature conclusions hold throughout |
+| [17](GATE17_RESULT.md) | Gate 11, mirrored discharge, daily targets | **Failed on three of eight.** Repeated days give 7.0 h of steam, not 8; the charging air is too hot for the fan and costs too much fan power |
+| [4](GATE4_RESULT.md), [6](GATE6_RESULT.md), [7](GATE7_RESULT.md) | Analytic series, finite elements, MATLAB, OpenModelica | Passed. The basic conduction solver agrees with four other methods within 0.1 % |
+| [5](GATE5_RESULT.md) | Analytic limits, steam tables | Passed: pressure drop, heat exchanger, steam duty, standby loss |
+| 1, [2](GATE2_RESULT.md), [3a](GATE3A_RESULT.md), [3b](GATE3B_RESULT.md) | Packed beds with gas blown through (Sandia/Planet A, DLR/RWTH) | **Failed.** Kept as a record; a different concept from a buried pipe |
 
 ## Explanations for the Gate 9 miss
 | Explanation | Status |

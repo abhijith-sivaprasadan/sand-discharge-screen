@@ -39,4 +39,4 @@ The same type of model missed a measured store badly: 6.8 h predicted, 17.6 h pr
 ## Not covered
 Cost, thermal stress, corrosion, expansion, pipe life under daily cycling, and heater design. Moving the sand could give roughly ten times more heat per square metre, at the price of moving parts.
 
-Basis: [Gate 8](GATE8_RESULT.md), [Gate 9](GATE9_RESULT.md), [Gate 10](GATE10_RESULT.md), [Gate 11](GATE11_RESULT.md), [Gate 12](GATE12_RESULT.md), [Gate 16](GATE16_RESULT.md), [Gate 17](GATE17_RESULT.md).
+Full report: [REPORT.md](REPORT.md). Basis: [Gate 8](GATE8_RESULT.md), [Gate 9](GATE9_RESULT.md), [Gate 10](GATE10_RESULT.md), [Gate 11](GATE11_RESULT.md), [Gate 12](GATE12_RESULT.md), [Gate 16](GATE16_RESULT.md), [Gate 17](GATE17_RESULT.md).
