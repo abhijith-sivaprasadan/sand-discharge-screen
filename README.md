@@ -2,15 +2,15 @@
 
 **How much steam can a hot sand store actually sustain, what limits it, and what fixes that?**
 
-Version 1.0.0: a computational study. No measurements of its own yet.
+Version 1.0.1: a computational study. No measurements of its own yet.
 
 A sand store holds plenty of heat, but it has to reach the pipe by conducting through sand, which is a poor conductor. This repo puts numbers on that limit, starting from a published study of a 0.5 m prototype designed by Solstice AB.
 
-![Steam rate from the sand against the published pipe capacity, and pipe needed against heat delivered](docs/headline.png)
+![Heat from the sand, as equivalent steam, against the published pipe capacity, and pipe needed against heat delivered](docs/headline.png)
 
 ## Findings
-1. **The sand is the limit, by about 8 times.** The published study gives 45.6 kg/h of steam with the pipe wall held at 500 C. Starting from sand at 500 C, the same pipe averages 5.6 kg/h over the first 32 minutes, and 1.7 kg/h after 8 hours. This uses the study's own sand conductivity, 0.15 W/mK; at 0.30 the gap is still about 5.5 times.
-2. **At the published air flow, the heat soon becomes too cool for steam.** Outlet air drops below 110 C after about 3 minutes. A real circuit needs less flow and warm return air.
+1. **The sand is the limit, by about 8 times.** The published study gives 45.6 kg/h of steam with the pipe wall held at 500 C. Starting from sand at 500 C, the same pipe draws 4.0 kW on average over the first 32 minutes. That is heat worth 5.6 kg/h by the study's own conversion, falling to 1.7 kg/h after 8 hours. This uses the study's own sand conductivity, 0.15 W/mK; at 0.30 the gap is still about 5.5 times.
+2. **At the published air flow, most of that heat is too cool to make steam.** Outlet air drops below 110 C, the assumed minimum for boiling water, after about 3 minutes. So 5.6 kg/h is a heat rate, not steam produced. A real circuit needs less flow and warm return air.
 3. **Temperature is the strongest lever, then conductivity and fins.** From 312 to 1000 C, the pipe needed per kilowatt falls about 7 times. Fins cut it by about 30 % and raise the share of heat delivered from 58 to 82 %. In the model, fins also make the length almost independent of a poor contact between pipe and sand (3 % longer, against 29 % for plain pipe).
 4. **An air loop at atmospheric pressure looks workable.** For 45.6 kg/h of 5 bar steam over 8 hours, the model needs about 99 m of finned pipe, against 90 m with a 10 bar loop. The fan averages 0.7 kW, but needs four times that at the end.
 5. **Fan and bypass control can hold the steam pressure, until the fan runs out.** In simulation, demand swings between 60 and 130 % stay within 0.1 bar of the 5 bar setpoint for 7 hours. Then a 130 % peak meets a cooling store and pressure is lost. A pipe sized for its own sand with 5 % to spare removes that. If the sand has not been measured, 5 % is not enough: the range tried needs about a quarter more.

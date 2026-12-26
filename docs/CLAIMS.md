@@ -17,7 +17,7 @@ Written by `make_claims.py`; do not edit by hand. Every number is compared with 
 | C01 | The finned-cell solver agrees with independent finite elements within 0.2 % | N | Passed | Linear conduction, constant properties | That the inputs describe real sand |
 | C02 | The coupled sand and fluid model follows the published prototype CFD within 15 % | R | Passed | The prototype geometry, first 32 minutes | Agreement with the real prototype: the reference is a simulation |
 | C03 | Oil heat transfer and pressure drop do not match that CFD | R | Failed | Small serpentine pipes | Which side is right |
-| C04 | Starting from 500 C sand, the prototype pipe averages 5.6 kg/h over 32 minutes, against 45.6 kg/h with the wall held hot | D | Supported in the model | Sand at 0.15 W/mK, 0.123 m3 | A measured steam rate |
+| C04 | Starting from 500 C sand, the prototype pipe draws heat worth 5.6 kg/h of steam (4.0 kW) on average over 32 minutes, against 45.6 kg/h with the wall held hot. At the published air flow the outlet falls below 110 C after about 3 minutes | D | Supported in the model | Sand at 0.15 W/mK, 0.123 m3 | A steam rate, measured or modelled: 5.6 kg/h is heat divided by 2.59 MJ/kg |
 | C05 | With borrowed sand properties the model predicts a measured store | P | Failed | 15 to 70 C, water pipe, copper fins | Why it failed (see C06, C07) |
 | C06 | An extra resistance next to the pipe explains the plain-pipe curves; conductivity, heat capacity or heat loss alone do not | F | Supported for the plain pipe only | One experiment, 15 to 70 C | What the resistance is: contact, loose sand or a misplaced sensor |
 | C07 | Published temperature curves alone cannot give the conductivity: 0.18 to 0.48 W/mK all fit | F | Supported | This experiment and this model | The conductivity of any sand |
@@ -39,7 +39,7 @@ Written by `make_claims.py`; do not edit by hand. Every number is compared with 
 | C01 | [spec](../gates/GATE10_SPEC.md), [result](GATE10_RESULT.md) | `31dbb6c` | 0.17: `gate10.json` criteria/V2 finite elements/value |
 | C02 | [spec](../gates/GATE8_SPEC.md), [result](GATE8_RESULT.md) | `5dca180` | 15: `gate8.json` criteria/B2 outlet temperature rise/worst_pct |
 | C03 | [spec](../gates/GATE8_SPEC.md), [result](GATE8_RESULT.md) | `5dca180` | 54: `gate8.json` criteria/A3 oil Nusselt/worst_pct<br>190: `gate8.json` criteria/A4 pressure drop/worst_pct |
-| C04 | [spec](../gates/GATE8_SPEC.md), [result](GATE8_RESULT.md) | `5dca180` | 5.6: `gate8.json` steam/773K/mean_steam_formula_first_1899s |
+| C04 | [spec](../gates/GATE8_SPEC.md), [result](GATE8_RESULT.md) | `5dca180` | 5.6: `gate8.json` steam/773K/mean_steam_formula_first_1899s<br>4: `gate8.json` steam/773K/mean_steam_formula_first_1899s<br>3.1: `gate8.json` steam/773K/outlet_below_383K_after_s |
 | C05 | [spec](../gates/GATE9_SPEC.md), [result](GATE9_RESULT.md) | `def4fc0` | 6.8: `gate9.json` predicted/plain/discharge_h<br>17.6: `gate9.json` measured/plain/discharge_h<br>9.6: `gate14.json` end_conditions/plain/all_below_25_h |
 | C06 | [spec](../gates/GATE14_SPEC.md), [result](GATE14_RESULT.md) | `cc34a58` | 1.6: `gate14.json` plain_fits/Rc/rms<br>3.6: `gate14.json` plain_fits/k/rms<br>3.6: `gate14.json` plain_fits/rho_c/rms<br>4.3: `gate14.json` plain_fits/loss/rms |
 | C07 | [spec](../gates/GATE14_SPEC.md), [result](GATE14_RESULT.md) | `cc34a58` | 0.18: `gate14.json` profiles/k/low<br>0.48: `gate14.json` profiles/k/high |

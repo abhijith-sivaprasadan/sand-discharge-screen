@@ -34,12 +34,15 @@ for t, dx in ((1, 1.12), (30, 1.0), (480, 1.0)):
     y = float(np.interp(t * 60, r["t"], steam))
     a.plot(t, y, "o", ms=8, color=BLUE, mec=SURFACE, mew=2)
     a.text(t * dx, y + 1.6, f"{y:.1f}", ha="left" if t == 1 else "center", color=INK)
-a.text(3.2, 9.2, "What the sand supplies,\nstarting at 500 °C", color=INK, va="bottom")
+a.text(3.6, 9.2, "What the sand supplies,\nstarting at 500 °C", color=INK, va="bottom")
+below = r["t"][np.searchsorted(-r["Tout"], -383.0)] / 60
+a.axvline(below, ymax=0.62, color=ORANGE, lw=1.5)
+a.text(below * 1.08, 33, "After 3 min the outlet air is below\n110 °C: too cool to make steam", color=INK, va="top")
 a.set_xticks([1, 10, 60, 480], ["1 min", "10 min", "1 h", "8 h"])
 a.minorticks_off()
 a.set_xlim(0.5, 600); a.set_ylim(0, 54)
-a.set_ylabel("Heat delivered, as steam [kg/h]")
-a.set_title("The sand, not the pipe, sets the steam rate", loc="left", fontsize=11.5, fontweight="bold")
+a.set_ylabel("Heat delivered, as equivalent steam [kg/h]")
+a.set_title("The sand, not the pipe, sets the heat rate", loc="left", fontsize=11.5, fontweight="bold")
 
 d = json.loads((ROOT / "results" / "gate10.json").read_text())["design_map"]
 for fins, col, lab in (("none", BLUE, "Plain pipe"), ("8 radial", ORANGE, "8 radial fins")):

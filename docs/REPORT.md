@@ -1,10 +1,10 @@
 # How much steam can a hot sand store sustain?
-**Technical report, version 1.0.0, December 2026.** Computational study. No measurement was made for this work.
+**Technical report, version 1.0.1, December 2026.** Computational study. No measurement was made for this work.
 
 ## Summary
 A sand store is discharged through a buried pipe, and the heat has to reach that pipe through sand, a poor conductor. This report asks how much steam such a store can sustain, how sure we can be, and what a designer should do about it.
 
-- **The sand sets the limit, not the pipe.** In the model, a published prototype geometry sustains about one eighth of its pipe-side steam capacity over the first half hour.
+- **The sand sets the limit, not the pipe.** In the model, a published prototype geometry delivers about one eighth of its pipe-side heat rate over the first half hour, and at the published air flow most of that is too cool to make steam.
 - **The model is numerically sound but not validated.** It failed both of its tests against measurements. Published temperature curves cannot show which sand property is wrong. They point to an extra resistance next to the pipe.
 - **Some design conclusions survive that uncertainty.** Fins save pipe, an atmospheric air loop is workable for discharging, temperature is the strongest lever, and control works until the fan runs out.
 - **Others do not.** A 5 % pipe margin is too small for unmeasured sand. A store sized for one 8-hour discharge gives about 7 hours when repeated daily. The discharge loop cannot also charge the store.
@@ -71,7 +71,7 @@ This says nothing about whether real sand behaves this way.
 *Proposed, not done.* A heated rod in a tube of dry sand, below 75 C, would measure heat input and rod temperature directly, which reference [2] does not report well enough. In simulated runs with realistic errors, fitting the rod and three sand sensors together gives conductivity within 3.4 % and separates it from the contact. The analysis planned at first would have read 12 % low with a poor contact, and the rod could have reached 80 C, so both were changed before any test ([Gate 15](GATE15_RESULT.md), [plan](BENCH_TEST_PLAN.md)).
 
 ## 7. What limits the steam rate
-In the prototype geometry, sand starting at 500 C averages 5.6 kg/h over the first 32 minutes and gives 1.7 kg/h after 8 hours, against a pipe-side 45.6 kg/h. Halving the air-side heat transfer costs 3 %; doubling the sand's conductivity adds 49 %.
+In the prototype geometry, sand starting at 500 C gives 4.0 kW on average over the first 32 minutes. By the conversion in [1] (2.59 MJ/kg) that heat is worth 5.6 kg/h of steam, and 1.7 kg/h after 8 hours, against a pipe-side 45.6 kg/h. These are heat rates, not steam produced: at the published air flow the outlet drops below 110 C, the assumed minimum for boiling water, after about 3 minutes ([Gate 8](GATE8_RESULT.md)). The worked case below uses less flow and warm return air to keep the heat usable. Halving the air-side heat transfer costs 3 %; doubling the sand's conductivity adds 49 %.
 
 | Change ([Gate 10](GATE10_RESULT.md)) | Pipe per steady kW, 8 h |
 |---|---|

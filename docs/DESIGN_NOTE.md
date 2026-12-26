@@ -3,7 +3,7 @@
 **Recommendation:** size the store on what the sand can supply, not on what the pipe can carry. Run hot, use fins, and measure the conductivity of the actual sand before fixing the pipe length.
 
 ## The problem
-The published 0.5 m prototype study gives 45.6 kg/h of steam with the pipe wall held at 500 C. Sand cannot hold the wall there. As the sand next to the pipe cools, heat has to come from further away. Our model, which follows the study's own transient within 15 %, gives 5.6 kg/h over the first 32 minutes and 1.7 kg/h after 8 hours.
+The published 0.5 m prototype study gives 45.6 kg/h of steam with the pipe wall held at 500 C. Sand cannot hold the wall there. As the sand next to the pipe cools, heat has to come from further away. Our model, which follows the study's own transient within 15 %, gives 4.0 kW on average over the first 32 minutes. That is heat worth 5.6 kg/h of steam, falling to 1.7 kg/h after 8 hours. At the published air flow it is not usable as steam for long: the outlet air drops below 110 C after about 3 minutes.
 
 ## What a customer needs
 Steady steam for a shift. Example: 45.6 kg/h of 5 bar steam for 8 hours, which is 30 kW and 240 kWh. Pipe surface stays above 200 C (assumed) so the air loop can still boil water at 152 C.

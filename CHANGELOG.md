@@ -1,5 +1,8 @@
 # Changes
 
+## 1.0.1 - December 2026
+Wording correction; no result changed. The 5.6 and 1.7 kg/h given for the prototype geometry are **heat rates expressed as steam** (heat divided by 2.59 MJ/kg), not steam produced. At the published air flow the outlet air falls below 110 C after about 3 minutes. Gate 8 said so, but the README, design note, report, claim C04 and first figure did not say it next to the number.
+
 ## 1.0.0 - December 2026
 First numbered release: a **computational** study. Earlier work had no version numbers or tags.
 
