@@ -24,6 +24,9 @@ RECORDED_FAILURES = {
     "test_G9[M3 ranking]": "Gate 9 M3: annular and radial fins ranked the wrong way round",
     "test_G14[P2 held out 20 annular]": "Gate 14 P2: 8.3 K against 3 K",
     "test_G14[P2 held out 8 radial]": "Gate 14 P2: 6.6 K against 3 K",
+    "test_G15[D4 planned slope method]": "Gate 15 D4: 12 % low against 5 %",
+    "test_G15[D5 hottest rod]": "Gate 15 D5: 80 C against 75 C",
+    "test_G16[R3 five percent more pipe]": "Gate 16 R3: holds in 11 of 24 cases",
     "test_G12[D5 constant demand]": "Gate 12 D5: 8.46 h against 8 h, limit 5 %",
     "test_G9[M4 reduction by fins]": "Gate 9 M4: radial fins under-predicted by 23 to 28 points",
 }

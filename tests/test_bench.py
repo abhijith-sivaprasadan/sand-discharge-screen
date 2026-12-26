@@ -46,3 +46,16 @@ def test_analysis_recovers_known_sand():
     d = dict(time_s=r["t"], T_rod=T[:, 0], T_1=T[:, 1], T_2=T[:, 2], T_3=T[:, 3], T_room=np.full(n, 21.0), volts=np.full(n, 12.0), amps=np.full(n, 1 / 3))
     out = ab.analyse(d, META)
     assert abs(out["k_slope"] / k - 1) < 0.03 and abs(out["k_fit"] / k - 1) < 0.015 and abs(out["sand_J_per_kgK"] / cp - 1) < 0.02
+
+
+def test_analysis_finds_a_poor_contact():
+    """Gate 15: with a contact twenty times worse than designed for, a misplaced sensor and power 1 % off, k must still come out right."""
+    from dataclasses import replace
+    k, Rc = 0.18, 0.02
+    rig = replace(ab.rig_from(META), Rc=Rc)
+    r = bench.simulate(rig, k, 1.28e6, lambda t: 3.0, 5.0, np.array(META["thermocouple_radius_m"]) + [4e-4, 0.0, 0.0], dt=20.0)
+    T = 21.0 + 1.01 * r["T"] + np.random.default_rng(2).normal(0, 0.05, r["T"].shape)
+    n = len(r["t"])
+    d = dict(time_s=r["t"], T_rod=T[:, 0], T_1=T[:, 1], T_2=T[:, 2], T_3=T[:, 3], T_room=np.full(n, 21.0), volts=np.full(n, 10.0), amps=np.full(n, 0.3))
+    out = ab.analyse(d, META)
+    assert abs(out["k_fit"] / k - 1) < 0.04 and abs(out["k_slope"] / k - 1) < 0.04 and abs(out["contact_m2K_W"] / Rc - 1) < 0.10

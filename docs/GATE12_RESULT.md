@@ -20,7 +20,7 @@ Spec: gates/GATE12_SPEC.md (committed first). Code: src/sdscreen/control.py, run
 
 ## Where control runs out
 1. **Pressure is lost at 7.4 h.** Demand rises to 130 % at 7 h, the store has cooled, and the fan reaches 3.0 kW at 7.2 h. No tuning can fix that; the circuit has no more heat to give.
-2. **A little more pipe does.** 2 % more only just holds the full 8 h (lowest 4.51 bar); 5 % more brings the lowest pressure back to 4.91 bar.
+2. **A little more pipe does.** 2 % more only just holds the full 8 h (lowest 4.51 bar); 5 % more brings the lowest pressure back to 4.91 bar. (Added 26 Dec 2026: this holds only for the sand assumed here. Over the range of sand and contact in [Gate 16](GATE16_RESULT.md), 5 % is enough in 11 of 24 cases.)
 3. **Size for the last peak, not for the average.** Mean demand here is exactly the design rate, and the store still falls short.
 4. **Feedforward matters.** With PI alone at the same tuning, pressure leaves the band at the first rise to 130 %, and air to the steam generator peaks at 479 C.
 5. **The customer-stop case is the tightest pass**, 0.08 bar below the relief setting. It relies on the interlock that stops the fan at 5.25 bar.

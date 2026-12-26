@@ -6,22 +6,24 @@ Status: **plan only, nothing measured yet.** Freeze the "Pass limits" section wi
 
 **Method:** a thin heated rod stands in a tube of dry sand. How fast the rod warms gives the conductivity. This is the needle-probe principle of ASTM D5334, but not a test to that standard: the rod is larger and shop-made.
 
+> **Changed on 26 Dec 2026 after [Gate 15](GATE15_RESULT.md), before any measurement.** Gate 14 suggests the contact between metal and sand may be far worse than first assumed. The run now starts at 3 W instead of 4 W, and the main result is a joint fit of rod and sand sensors, because the slope alone could read 12 % low.
+
 ![Build drawing of the rig](bench_rig.png)
 
 ## What to expect
-Room at 22 C, 4 W, sand at 1600 kg/m3 (simulated, results/bench_design.json).
+Room at 22 C, sand at 1600 kg/m3 (simulated, results/gate15.json). "Poor contact" is 0.020 m2K/W, in the range Gate 14 found.
 
-| Sand conductivity | Rod, highest | Sand at 12 / 25 / 45 mm |
+| Sand conductivity | Rod after 5 h at 3 W, good / poor contact | Rod after 5 h at 4 W, good / poor contact |
 |---|---|---|
-| 0.15 W/mK | 70 C | 49 / 39 / 31 C |
-| 0.28 W/mK | 50 C | 39 / 33 / 29 C |
+| 0.15 W/mK | 56 / 66 C | 67 / **80 C, over the 75 C stop** |
+| 0.28 W/mK | 42 / 52 C | 49 / 63 C |
 
 | Method | Uses | Expected uncertainty (95 %) |
 |---|---|---|
-| **Slope (main result)** | Rod temperature from 10 to 45 min | about 5 % |
-| Fit | Three sand thermocouples over 5 h; also gives heat capacity | about 8 % |
+| **Joint fit (main result)** | Rod and three sand thermocouples over 5 h; also gives heat capacity and contact | about 4 % |
+| Slope (cross-check) | Rod temperature from 10 to 45 min, corrected with the fitted contact | about 5 % |
 
-The slope is the main result because it does not depend on where the thermocouples sit. A position error of 0.5 mm alone costs the fit about 7 %. The rod is not an ideal line, so its slope reads about 3 % low; the script corrects this. That correction needs the rod's heat capacity, so **weigh the rod**: a 30 % error there moves the result by 3 %.
+The rod reading is what separates the sand from the contact, so **the rod thermocouple matters most**. Both methods need the rod's heat capacity, so **weigh the rod**.
 
 The uncertainties assume typical errors: 0.5 mm position, 0.1 K offset after zeroing, 1 % each on power and length, 0.3 K room drift. They cover one filling; refilling the tube adds its own spread, which the test measures.
 
@@ -51,6 +53,7 @@ About **3 600 SEK** with option A and nothing borrowed; about 1 400 SEK if logge
 
 ## Safety
 - **Power is limited by design.** 35 ohm on 12 V gives 4 W, whatever goes wrong with the control. Do not use a stronger supply.
+- **Set the supply before connecting the rod.** With an adjustable supply, set 10.2 V and a current limit of 0.35 A with nothing connected, then switch off and connect. Never go above 12 V and 0.4 A.
 - **Stop at 75 C on the rod.** In open air the rod can pass 80 C, so never power it outside the sand.
 - **Never leave it on unattended.** Put it on a non-flammable surface.
 - **Quartz dust harms lungs.** The Swedish limit is 0.1 mg/m3 of respirable quartz. Buy washed, coarse sand, pour slowly outdoors or with good ventilation, wear the P3 mask, and clean up damp: no dry sweeping.
@@ -71,17 +74,17 @@ About **3 600 SEK** with option A and nothing borrowed; about 1 400 SEK if logge
 |---|---|---|---|
 | 0 | Zero | All five sensors in the filled tube, heater off, overnight, then log 1 h. Differences from the average become `zero_offset_K` | 1 night |
 | 1 | Known material | Agar gel, heater on for 1 h. Expect 0.606 W/mK at 25 C | half a day |
-| 2 | Dry sand, filling 1 | Dry until two weighings an hour apart differ by under 0.1 %; cool in a closed box; pour evenly; weigh what goes in. Heat 5 h at constant power | 1 day |
+| 2 | Dry sand, filling 1 | Dry until two weighings an hour apart differ by under 0.1 %; cool in a closed box; pour evenly; weigh what goes in. Heat 5 h at constant **3 W** (10.2 V on 35 ohm). Use 4 W in later runs only if the rod stayed below 60 C | 1 day |
 | 3, 4 | Fillings 2 and 3 | Empty, refill the same way, repeat run 2 | 2 days |
 | 5 | Prediction test | Filling 3, back at room temperature. 2 h at full power, 1 h at half, 2 h off. **Write down the model's prediction before switching on** | 1 day |
 | 6 | Sand as bought | Not dried, weighed for moisture, 1 h | half a day |
 
-Between runs, wait until all sensors agree within 0.2 K; allow one night. Half power in run 5 needs 8.5 V, so use an adjustable supply or add a second 15 ohm, 5 W resistor in series.
+Between runs, wait until all sensors agree within 0.2 K; allow one night. Power goes with voltage squared: 3 W needs 10.2 V and 1.5 W needs 7.2 V on 35 ohm. Use an adjustable supply, or 12 V with a 6 ohm resistor in series for 3 W and 23 ohm for 1.5 W (5 W types).
 For run 1, use a separate plastic pipe and seal the lower end of the rod. Dry the rod fully afterwards.
 
 **Log** every 10 s: the columns of `bench/log_template.csv`. Note volts and amps at the start, after 10 min and each hour. Keep the room steady: no sun, no fan, no open window.
 
-**Analyse** runs 1-4: `python analyse_bench.py run2.csv bench/rig.json`. Run 1 lasts only 1 h, so use its slope result alone, with a second copy of `rig.json` holding that pipe's radius and the gel mass.
+**Analyse** runs 1-4: `python analyse_bench.py run2.csv bench/rig.json`. For run 1, use a second copy of `rig.json` holding that pipe's radius and the gel mass.
 
 ## Pass limits (freeze before run 1)
 | ID | Check | Limit | If it fails |

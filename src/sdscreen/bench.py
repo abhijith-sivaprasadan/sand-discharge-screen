@@ -71,15 +71,37 @@ def k_steady(T1, T2, r1, r2, q):
     return q * np.log(r2 / r1) / (2 * np.pi * (T1 - T2))
 
 
-def fit(rig, t, T_sand, power, r_probe, dt=60.0, start=(0.25, 1.35e6)):
-    """k and rho c that best match all sand thermocouples; the outer film is fitted too, so the room does not matter."""
+def fit_joint(rig, t, T, power, r_probe, noise=0.1, start=(0.25, 1.35e6, 5e-3), n=24, **mesh):
+    """k, rho c and contact from the rod and the sand sensors together (Gate 15).  T: rod first, then each r_probe.
+
+    Sensor radii (0.5 mm), offsets (0.1 K), power (1.4 %) and rod heat capacity (5 %) may move within those spreads.
+    """
     from dataclasses import replace
 
-    hours = t[-1] / 3600.0
+    mesh, m = dict(dt=60.0, Nr=30, Nz=12) | mesh, len(r_probe)
+    at = np.geomspace(max(120.0, t[0]), t[-1], n)
+    y = np.column_stack([np.interp(at, t, T[:, j]) for j in range(m + 1)])
+    sd = np.r_[np.full(4, 5.0), 0.05, 0.014, np.full(m, 5e-4), np.full(m + 1, 0.1)]
+    first = np.r_[np.log([*start, rig.h_side]), np.zeros(len(sd) - 4)]
 
-    def err(x):
-        p = np.exp(x)
-        return (simulate(replace(rig, h_side=p[2]), p[0], p[1], power, hours, r_probe, dt)["T"][:, 1:] - T_sand).ravel()
+    def model(x):
+        k, c, Rc, h = np.exp(x[:4])
+        r = simulate(replace(rig, Rc=Rc, h_side=h, rc_rod=rig.rc_rod * (1 + x[4])), k, c, power, t[-1] / 3600.0, r_probe + x[6:6 + m], **mesh)
+        return (1 + x[5]) * np.column_stack([np.interp(at, np.r_[0.0, r["t"]], np.r_[0.0, r["T"][:, j]]) for j in range(m + 1)]) + x[6 + m:]
 
-    s = least_squares(err, np.log([*start, rig.h_side]), x_scale=0.1)
-    return dict(zip(("k", "rho_c", "h_side"), map(float, np.exp(s.x))))
+    err = lambda x: np.r_[((model(x) - y) / noise).ravel(), (x - first) / sd]
+    scale = np.minimum(sd, 0.3)
+
+    def jac(x):
+        J = np.empty((n * (m + 1) + len(sd), len(sd)))
+        for i in range(len(sd)):
+            e = np.zeros(len(sd)); e[i] = 0.1 * scale[i]
+            J[:, i] = (err(x + e) - err(x - e)) / (2 * e[i])
+        return J
+
+    lo, hi = np.full(len(sd), -np.inf), np.full(len(sd), np.inf)
+    lo[:4], hi[:4] = np.log([0.05, 5e5, 1e-5, 0.5]), np.log([2.0, 6e6, 0.2, 100.0])
+    s = least_squares(err, first, jac=jac, bounds=(lo, hi), x_scale=scale, xtol=1e-7, ftol=1e-7)
+    half = 1.96 * np.sqrt(np.diag(np.linalg.inv(s.jac.T @ s.jac)))[:3]
+    out = dict(zip(("k", "rho_c", "Rc", "h_side"), map(float, np.exp(s.x[:4]))))
+    return out | dict(uncertainty_pct=dict(zip(("k", "rho_c", "Rc"), map(float, 100 * half))), rms_K=float(np.sqrt(np.mean((model(s.x) - y) ** 2))))
